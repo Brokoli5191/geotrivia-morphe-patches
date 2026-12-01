@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-01T12:39:25",
-  "description": "## [1.7.0](https://github.com/Brokoli5191/geotrivia-morphe-patches/compare/v1.6.0...v1.7.0) (2026-12-01)\n\n### ✨ New Features\n\n* force local Pro for guest sessions; drop experimental label ([4eab44a](https://github.com/Brokoli5191/geotrivia-morphe-patches/commit/4eab44a6470411ddfa11af2d8eb671a473f3edac))",
-  "download_url": "https://github.com/Brokoli5191/geotrivia-morphe-patches/releases/download/v1.7.0/patches-1.7.0.mpp",
+  "created_at": "2026-12-01T12:52:15",
+  "description": "## [1.8.0](https://github.com/Brokoli5191/geotrivia-morphe-patches/compare/v1.7.0...v1.8.0) (2026-12-01)\n\n### ✨ New Features\n\n* hide archive caption and Pro settings rows; add action-row toggle ([fe60c04](https://github.com/Brokoli5191/geotrivia-morphe-patches/commit/fe60c047b584b2e30958a4d066743336f317e405))",
+  "download_url": "https://github.com/Brokoli5191/geotrivia-morphe-patches/releases/download/v1.8.0/patches-1.8.0.mpp",
   "signature_download_url": "",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "public_key": "WQw5dI47w2HxebyE7Y09yU4PTC1QnTisthC8ZMD9gBc="
 }
