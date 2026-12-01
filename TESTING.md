@@ -17,10 +17,10 @@ Tested on 2026-12-01.
 
 | Test | Result |
 |---|---|
-| Build `patches-1.0.0.mpp` | PASS |
+| Build `patches-1.7.0.mpp` | PASS |
 | Patch bundle signature (`MorpheSig1`) | PASS |
 | Public GitHub source resolves `patches-bundle.json` | PASS |
-| Remote source downloads and verifies v1.0.0 | PASS |
+| Remote source downloads and verifies v1.7.0 | PASS |
 | Apply both patches to 3.3.1 | PASS |
 | Apply both patches to 3.2 with `--force` | PASS |
 | 3.2 without `--force` | Patches correctly skipped as incompatible |
@@ -39,7 +39,7 @@ Tested on 2026-12-01.
 | Remove randomize button patch | PASS: one archive button per game row; it fills the freed width |
 | Pro + rewarded ads patch | PASS: with Pro active, the ad SDK still initializes. Real rewarded ad fill must be tested on a device with Play services |
 | Combined all patches | PASS: PairIP + Pro + archive video + ad privacy + Pro + ads + AMOLED + remove randomize apply together; app starts without a crash; one wide archive button per row; dark background is pure black; archive shows the large `Watch video` action; no UMP form |
-| Release workflow | PASS; v1.0.0 through v1.6.0 published; v1.7.0 validated through the same workflow |
+| Release workflow | PASS; v1.7.0 published and downloadable from the public source |
 
 ## Limitations
 
