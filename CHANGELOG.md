@@ -1,3 +1,9 @@
+## [1.8.0](https://github.com/Brokoli5191/geotrivia-morphe-patches/compare/v1.7.0...v1.8.0) (2026-12-01)
+
+### ✨ New Features
+
+* hide archive caption and Pro settings rows; add action-row toggle ([fe60c04](https://github.com/Brokoli5191/geotrivia-morphe-patches/commit/fe60c047b584b2e30958a4d066743336f317e405))
+
 ## [1.7.0](https://github.com/Brokoli5191/geotrivia-morphe-patches/compare/v1.6.0...v1.7.0) (2026-12-01)
 
 ### ✨ New Features

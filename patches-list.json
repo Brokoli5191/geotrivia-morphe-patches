@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "patches": [
     {
       "name": "AMOLED dark background",
@@ -60,6 +60,33 @@
       "name": "Disable PairIP license check",
       "description": "Stops PairIP from validating the Play install/license. Required for every re-signed APK.",
       "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.geotrivia",
+          "name": "Geotrivia",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1B5E20",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.3.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide game action buttons",
+      "description": "Removes the randomize and archive buttons below each game tile on the home screen. The game cards remain playable. Disabled by default.",
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
