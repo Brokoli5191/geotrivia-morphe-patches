@@ -1,8 +1,8 @@
 {
-    "created_at": "2026-12-01T15:59:45",
-    "description": "## Fix\n\n- **Material You icon:** uses the real Geotrivia launcher foreground, converted to grayscale, as the monochrome layer. The normal colored icon is unchanged.\n- This replaces the hand-drawn globe outline from earlier builds. The layer is stored in an unused drawable and referenced by both adaptive icons.\n\nThe patch remains disabled by default. Enable **Themed icons** in your launcher to use it.",
-    "download_url": "https://github.com/Brokoli5191/geotrivia-morphe-patches/releases/download/v1.9.3/patches-1.9.3.mpp",
+    "created_at": "2026-12-01T16:47:31",
+    "description": "## Fix\n\n- **Material You icon:** the monochrome layer is now an alpha-only silhouette of the real Geotrivia artwork. Android tints it with the Material You colors instead of rendering the whole layer as a solid black circle.\n- The eyes and smile are transparent cut-outs, so they show the launcher background through the tinted globe.\n- **Compatibility:** the icon is stored in a new `drawable/geotrivia_monochrome` resource, so the patch also applies to Geotrivia 3.3.1. The old `ic_resume` slot only exists in 3.2.\n\nThe patch remains disabled by default. Enable **Themed icons** in your launcher to use it. The normal colored launcher icon is unchanged.\n",
+    "download_url": "https://github.com/Brokoli5191/geotrivia-morphe-patches/releases/download/v1.9.4/patches-1.9.4.mpp",
     "signature_download_url": "",
-    "version": "1.9.3",
+    "version": "1.9.4",
     "public_key": "WQw5dI47w2HxebyE7Y09yU4PTC1QnTisthC8ZMD9gBc="
 }
