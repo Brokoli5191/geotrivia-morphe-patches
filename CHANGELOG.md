@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/Brokoli5191/geotrivia-morphe-patches/compare/v1.1.0...v1.2.0) (2026-12-01)
+
+### ✨ New Features
+
+* add ad privacy and experimental screen freeze patches ([2828c0c](https://github.com/Brokoli5191/geotrivia-morphe-patches/commit/2828c0ce45e818195f45816bbafa10b61f7a4cef))
+
 ## [1.1.0](https://github.com/Brokoli5191/geotrivia-morphe-patches/compare/v1.0.0...v1.1.0) (2026-12-01)
 
 ### ✨ New Features

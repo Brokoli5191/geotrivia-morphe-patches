@@ -1,11 +1,65 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "patches": [
+    {
+      "name": "Ad privacy: disable consent and ads",
+      "description": "Skips the Google UMP consent form and disables ad requests. No personalized ads and no legitimate-interest processing.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.geotrivia",
+          "name": "Geotrivia",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1B5E20",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.3.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
     {
       "name": "Disable PairIP license check",
       "description": "Stops PairIP from validating the Play install/license. Required for every re-signed APK.",
       "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.geotrivia",
+          "name": "Geotrivia",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1B5E20",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.3.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Enable screen freeze on blur (experimental)",
+      "description": "Freezes inactive react-native-screens screens to reduce work during tab switches. Experimental: may show stale content on inactive screens.",
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {

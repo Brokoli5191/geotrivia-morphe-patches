@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.1.0** (`main`) · **3 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.2.0** (`main`) · **5 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -10,7 +10,9 @@
 
 | Patch | Details |
 |---|---|
+| **Ad privacy: disable consent and ads** | Skips the Google UMP consent form and disables ad requests. No personalized ads and no legitimate-interest processing. |
 | **Disable PairIP license check** | Stops PairIP from validating the Play install/license. Required for every re-signed APK. |
+| **Enable screen freeze on blur (experimental)** | Freezes inactive react-native-screens screens to reduce work during tab switches. Experimental: may show stale content on inactive screens. |
 | **Restore archive video button** | Makes the normal rewarded-video unlock action the primary archive button when server archive access is unavailable. Does not fake ad completion; a real video is still required. |
 | **Unlock Geotrivia Pro (client-side)** | Unlocks the local Pro entitlement: removes ads and the Pro purchase prompt. Archive access is server-side and is NOT bypassed; archived puzzles still need a real Pro subscription or the normal ad unlock. |
 
