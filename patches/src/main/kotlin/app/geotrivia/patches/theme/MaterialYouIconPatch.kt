@@ -11,31 +11,31 @@ private val ADAPTIVE_ICONS = listOf(
     "res/mipmap-anydpi-v26/ic_launcher_round.xml",
 )
 
-// 216x216 alpha mask of the original Geotrivia foreground. Blue is fully
-// opaque so it receives the launcher's standard Material You color; green
-// and the face use lower alpha levels for distinct shades.
+// 216x216 alpha mask of the original Geotrivia foreground. Blue is
+// half-opaque (128), which renders as the launcher's medium-gray Material You
+// foreground. Green is lighter (80), the face darker (200), eye whites clear.
 private val MONOCHROME_ICON_BASE64 =
-        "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"
+        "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"
 
 /**
  * Adds a new drawable containing an alpha-only silhouette of the real launcher
