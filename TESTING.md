@@ -1,4 +1,4 @@
-# Test report (v1.9.4)
+# Test report (v1.9.5)
 
 Tested on 2026-12-01.
 
@@ -17,10 +17,10 @@ Tested on 2026-12-01.
 
 | Test | Result |
 |---|---|
-| Build `patches-1.9.4.mpp` | PASS |
+| Build `patches-1.9.5.mpp` | PASS |
 | Patch bundle signature (`MorpheSig1`) | PASS |
 | Public GitHub source resolves `patches-bundle.json` | PASS |
-| Remote source downloads and verifies v1.9.4 | PASS |
+| Remote source downloads and verifies v1.9.5 | PASS |
 | Apply both patches to 3.3.1 | PASS |
 | Apply both patches to 3.2 with `--force` | PASS |
 | 3.2 without `--force` | Patches correctly skipped as incompatible |
@@ -41,9 +41,9 @@ Tested on 2026-12-01.
 | Pro + rewarded ads patch | PASS: with Pro active, the ad SDK still initializes. Real rewarded ad fill must be tested on a device with Play services |
 | Combined all patches | PASS: PairIP + Pro + archive video + ad privacy + Pro + ads + AMOLED + remove randomize apply together; app starts without a crash; one wide archive button per row; dark background is pure black; archive shows the large `Watch video` action without undertext; no UMP form |
 | Hide action buttons combined | PASS: the same build with Hide game action buttons also starts cleanly; the home screen shows only the game cards |
-| Material You icon patch | PASS: the real launcher foreground is converted to an alpha-only silhouette with transparent eyes and smile, stored as the new `drawable/geotrivia_monochrome` resource and referenced by both adaptive icons. The `AdaptiveIconDrawable` render with a tint shows a tinted globe with cut-out face details instead of an opaque black disc. Verified on 3.3.1 and 3.2 |
+| Material You icon patch | PASS: the original blue/green/face/eye colors are mapped to distinct alpha levels (80/160/255/0) and stored as the new `drawable/geotrivia_monochrome` resource. In an `AdaptiveIconDrawable` render with a theme tint, the alpha levels produce multiple shades of the real Geotrivia logo instead of a solid disc. |
 | Material You icon on 3.3.1 | PASS: the patch no longer depends on the `ic_resume` drawable, which only exists in 3.2 |
-| Release workflow | PASS; v1.9.4 published and downloadable from the public source |
+| Release workflow | PASS; v1.9.5 published and downloadable from the public source |
 
 ## Limitations
 
