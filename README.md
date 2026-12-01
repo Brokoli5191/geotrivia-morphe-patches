@@ -14,7 +14,6 @@ contain or distribute the app itself.
 | **Restore archive video button** | Makes the normal rewarded-video unlock action the primary archive button when the server archive proof is unavailable. | Requires a real rewarded video. It does not fake an ad completion or bypass the server check. |
 | **Ad privacy: auto-decline consent** | Skips the UMP consent form and reports every consent and legitimate-interest choice as off. | Ads stay enabled and are requested as non-personalized. |
 | **Pro + rewarded ads (experimental)** | Keeps local Pro but enables the ad stack so rewarded archive videos can load. | Gives up the ad-free part of Pro; banners/interstitials may appear. Combine with the ad privacy patch for non-personalized ads. |
-| **Enable screen freeze on blur (experimental)** | Freezes inactive react-native-screens screens to reduce tab-switch work. | Experimental and disabled by default; inactive screens may show stale content. |
 | **AMOLED dark background** | Changes the dark-mode canvas background to pure black. | Only affects dark mode; cards, text and accents keep their colors. Disabled by default. |
 
 ### Why the archive is still limited

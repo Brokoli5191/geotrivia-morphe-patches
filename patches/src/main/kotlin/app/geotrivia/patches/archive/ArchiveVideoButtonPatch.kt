@@ -77,12 +77,19 @@ private val patchTable = listOf(
         bytes(0xDE, 0x68),
         "archive unlock caption",
     ),
-    // Crown icon -> Play icon for the unlock action.
+    // Crown icon -> Play icon in the non-offer action.
+    BundleBytePatch(
+        0x79D,
+        bytes(0xE4, 0xA2),
+        bytes(0xFB, 0xA7),
+        "archive non-offer unlock icon",
+    ),
+    // Crown icon -> Play icon for the offer action.
     BundleBytePatch(
         0x8EA,
         bytes(0xE4, 0xA2),
         bytes(0xFB, 0xA7),
-        "archive unlock icon",
+        "archive offer unlock icon",
     ),
 )
 
