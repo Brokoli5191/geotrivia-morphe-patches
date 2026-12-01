@@ -20,7 +20,7 @@ Tested on 2026-12-01.
 | Build `patches-1.8.0.mpp` | PASS |
 | Patch bundle signature (`MorpheSig1`) | PASS |
 | Public GitHub source resolves `patches-bundle.json` | PASS |
-| Remote source downloads and verifies v1.7.0 | PASS |
+| Remote source downloads and verifies v1.8.0 | PASS |
 | Apply both patches to 3.3.1 | PASS |
 | Apply both patches to 3.2 with `--force` | PASS |
 | 3.2 without `--force` | Patches correctly skipped as incompatible |
@@ -41,7 +41,7 @@ Tested on 2026-12-01.
 | Pro + rewarded ads patch | PASS: with Pro active, the ad SDK still initializes. Real rewarded ad fill must be tested on a device with Play services |
 | Combined all patches | PASS: PairIP + Pro + archive video + ad privacy + Pro + ads + AMOLED + remove randomize apply together; app starts without a crash; one wide archive button per row; dark background is pure black; archive shows the large `Watch video` action without undertext; no UMP form |
 | Hide action buttons combined | PASS: the same build with Hide game action buttons also starts cleanly; the home screen shows only the game cards |
-| Release workflow | PASS; v1.7.0 published and downloadable from the public source |
+| Release workflow | PASS; v1.8.0 published and downloadable from the public source |
 
 ## Limitations
 
