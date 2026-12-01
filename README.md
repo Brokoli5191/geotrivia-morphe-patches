@@ -17,7 +17,7 @@ contain or distribute the app itself.
 | **AMOLED dark background** | Changes the dark-mode canvas background to pure black. | Only affects dark mode; cards, text and accents keep their colors. Disabled by default. |
 | **Remove randomize button** | Removes the randomize button from the game action row; the archive button expands into the freed space. | Disabled by default. |
 | **Hide game action buttons** | Removes the complete randomize/archive action row below every home-screen game tile. | Disabled by default. The game cards remain playable. |
-| **Material You icon** | Maps the original Geotrivia colors to distinct alpha levels, so the themed launcher renders the real logo in multiple shades of the Material You color. | The normal colored icon is unchanged. Only affects launchers with Material You themed icons enabled. Disabled by default. |
+| **Material You icon** | Maps the original Geotrivia colors to distinct alpha levels. The blue area is fully opaque, so it uses the exact Material You theme color; green and the face are rendered as shades. | The normal colored icon is unchanged. Only affects launchers with Material You themed icons enabled. Disabled by default. |
 
 ### Why the archive is still limited
 
