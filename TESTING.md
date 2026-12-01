@@ -1,4 +1,4 @@
-# Test report (v1.9.2)
+# Test report (v1.9.3)
 
 Tested on 2026-12-01.
 
@@ -17,10 +17,10 @@ Tested on 2026-12-01.
 
 | Test | Result |
 |---|---|
-| Build `patches-1.9.2.mpp` | PASS |
+| Build `patches-1.9.3.mpp` | PASS |
 | Patch bundle signature (`MorpheSig1`) | PASS |
 | Public GitHub source resolves `patches-bundle.json` | PASS |
-| Remote source downloads and verifies v1.9.2 | PASS |
+| Remote source downloads and verifies v1.9.3 | PASS |
 | Apply both patches to 3.3.1 | PASS |
 | Apply both patches to 3.2 with `--force` | PASS |
 | 3.2 without `--force` | Patches correctly skipped as incompatible |
@@ -42,7 +42,7 @@ Tested on 2026-12-01.
 | Combined all patches | PASS: PairIP + Pro + archive video + ad privacy + Pro + ads + AMOLED + remove randomize apply together; app starts without a crash; one wide archive button per row; dark background is pure black; archive shows the large `Watch video` action without undertext; no UMP form |
 | Hide action buttons combined | PASS: the same build with Hide game action buttons also starts cleanly; the home screen shows only the game cards |
 | Material You icon patch | PASS: the real launcher foreground is converted to grayscale, stored in the existing `ic_resume` drawable slot and referenced as the adaptive-icon monochrome layer; the `AdaptiveIconDrawable` render shows the actual Geotrivia face; the combined patched APK installs and starts |
-| Release workflow | PASS; v1.9.2 published and downloadable from the public source |
+| Release workflow | PASS; v1.9.3 published and downloadable from the public source |
 
 ## Limitations
 
