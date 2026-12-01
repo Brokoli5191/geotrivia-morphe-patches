@@ -1,3 +1,13 @@
+## [1.4.0](https://github.com/Brokoli5191/geotrivia-morphe-patches/compare/v1.3.0...v1.4.0) (2026-12-01)
+
+### ✨ New Features
+
+* auto-decline ad consent with non-personalized ads ([bd3bab0](https://github.com/Brokoli5191/geotrivia-morphe-patches/commit/bd3bab0d70246e384b9ab192edb88f402708c7c5))
+
+### 🐛 Bug Fixes
+
+* document combining Pro rewarded ads with ad privacy ([7e8fce3](https://github.com/Brokoli5191/geotrivia-morphe-patches/commit/7e8fce35fa90a5dd2043910030be307b734d95f6))
+
 ## [1.3.0](https://github.com/Brokoli5191/geotrivia-morphe-patches/compare/v1.2.0...v1.3.0) (2026-12-01)
 
 ### ✨ New Features

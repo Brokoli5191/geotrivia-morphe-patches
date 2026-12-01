@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "patches": [
     {
       "name": "AMOLED dark background",
@@ -30,8 +30,8 @@
       "options": []
     },
     {
-      "name": "Ad privacy: disable consent and ads",
-      "description": "Skips the Google UMP consent form and disables ad requests. No personalized ads and no legitimate-interest processing.",
+      "name": "Ad privacy: auto-decline consent",
+      "description": "Skips the UMP consent form and reports all consent and legitimate-interest choices as off. Ads stay enabled and are requested as non-personalized.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -112,7 +112,7 @@
     },
     {
       "name": "Pro + rewarded ads (experimental)",
-      "description": "Keeps local Pro but enables ads so rewarded archive videos can load. Banners and interstitials may appear. Do not combine with the ad privacy patch.",
+      "description": "Keeps local Pro but enables ads so rewarded archive videos can load. Banners and interstitials may appear. Combine with the ad privacy patch for non-personalized ads.",
       "default": false,
       "category": null,
       "compatiblePackages": [
