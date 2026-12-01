@@ -1,4 +1,4 @@
-# Test report (v1.0.0)
+# Test report (v1.0.1)
 
 Tested on 2026-12-01.
 
@@ -30,17 +30,19 @@ Tested on 2026-12-01.
 | `EntitlementInfosMapperKt.map` on patched 3.3.1 DEX | PASS: active map contains `Geotrivia Pro` |
 | `EntitlementInfosMapperKt.map` on patched 3.2 DEX | PASS: active map contains `Geotrivia Pro` |
 | Tampered `.mpp` | Rejected while loading |
+| Archive video button patch on 3.3.1 bundle | PASS: byte table verified, SHA-1 footer updated, disassembly shows `archive.watch_video`, watchVideo closure and Play icon |
+| Full 3.3.1 app runtime | PASS: full APK pulled from the test phone (including arm64 libraries) starts on the emulator |
+| Archive UI with new patch | PASS: the archive screen shows the large `Watch video` action and "A complete video unlocks only this puzzle."; no `Pro access unavailable` button |
 | Release workflow | PASS; v1.0.0 published |
 
 ## Limitations
 
-- The provided 3.3.1 file is a base split without native libraries. It cannot be
-  installed as-is, so the full 3.3.1 app could not be started on the emulator.
-  3.3.1 was verified by patch application and by running the patched
-  `EntitlementInfosMapperKt.map` against the patched DEX.
-- Full runtime startup was tested with a complete 3.2 bundle. The 3.3.1 app adds
-  a MapLibre native library that is not present in 3.2, so 3.2 libraries cannot
-  be used to boot 3.3.1.
+- The provided 3.3.1 file is a base split without native libraries. The full
+  3.3.1 runtime test used the complete installed APK pulled from a test phone,
+  including its arm64 native libraries.
+- The archive test used the real 3.3.1 app on an Android 15 x86_64 emulator with
+  arm64 NDK translation. The archive screen showed the restored `Watch video`
+  action. The actual rewarded-video playback was not completed in the emulator.
 - RevenueCat was not configured on the emulator because it has no Play Store
   installation/offerings. The local entitlement map was therefore verified
   directly instead of through the paywall UI.

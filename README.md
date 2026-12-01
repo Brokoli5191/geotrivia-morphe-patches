@@ -11,6 +11,7 @@ contain or distribute the app itself.
 |---|---|---|
 | **Disable PairIP license check** | Stops Google's PairIP license validation. Required for any re-signed/sideloaded build. | This is the only PairIP bypass. It does not unlock anything by itself. |
 | **Unlock Geotrivia Pro (client-side)** | Makes RevenueCat report an active `Geotrivia Pro` entitlement, which removes ads and the Pro purchase prompt. | The archive is **server-side**. This patch does **not** fake ad rewards, purchases or server proofs. Archived puzzles can still return HTTP 403 unless the account has a real server-side Pro entitlement. |
+| **Restore archive video button** | Makes the normal rewarded-video unlock action the primary archive button when the server archive proof is unavailable. | Requires a real rewarded video. It does not fake an ad completion or bypass the server check. |
 
 ### Why the archive is still limited
 
