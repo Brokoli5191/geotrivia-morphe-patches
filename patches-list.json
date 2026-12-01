@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "patches": [
     {
       "name": "AMOLED dark background",
@@ -86,6 +86,33 @@
     {
       "name": "Pro + rewarded ads (experimental)",
       "description": "Keeps local Pro but enables ads so rewarded archive videos can load. Banners and interstitials may appear. Combine with the ad privacy patch for non-personalized ads.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.geotrivia",
+          "name": "Geotrivia",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1B5E20",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.3.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove randomize button",
+      "description": "Removes the randomize button from game action rows. The archive button expands into the freed space.",
       "default": false,
       "category": null,
       "compatiblePackages": [

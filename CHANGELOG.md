@@ -1,3 +1,9 @@
+## [1.6.0](https://github.com/Brokoli5191/geotrivia-morphe-patches/compare/v1.5.0...v1.6.0) (2026-12-01)
+
+### ✨ New Features
+
+* remove randomize button and widen archive action ([402b5e3](https://github.com/Brokoli5191/geotrivia-morphe-patches/commit/402b5e3d2e6b629fbde3cc94af117d49c791efb3))
+
 ## [1.5.0](https://github.com/Brokoli5191/geotrivia-morphe-patches/compare/v1.4.0...v1.5.0) (2026-12-01)
 
 ### ✨ New Features
