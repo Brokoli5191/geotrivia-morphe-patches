@@ -13,7 +13,9 @@ contain or distribute the app itself.
 | **Unlock Geotrivia Pro (client-side)** | Makes RevenueCat report an active `Geotrivia Pro` entitlement, which removes ads and the Pro purchase prompt. | The archive is **server-side**. This patch does **not** fake ad rewards, purchases or server proofs. Archived puzzles can still return HTTP 403 unless the account has a real server-side Pro entitlement. |
 | **Restore archive video button** | Makes the normal rewarded-video unlock action the primary archive button when the server archive proof is unavailable. | Requires a real rewarded video. It does not fake an ad completion or bypass the server check. |
 | **Ad privacy: disable consent and ads** | Skips the Google UMP consent form and disables ad requests. | Ads are disabled; no personalized advertising or legitimate-interest processing. |
+| **Pro + rewarded ads (experimental)** | Keeps local Pro but enables the ad stack so rewarded archive videos can load. | Gives up the ad-free part of Pro; banners/interstitials may appear. Do not combine with the ad privacy patch. |
 | **Enable screen freeze on blur (experimental)** | Freezes inactive react-native-screens screens to reduce tab-switch work. | Experimental and disabled by default; inactive screens may show stale content. |
+| **AMOLED dark background** | Changes the dark-mode canvas background to pure black. | Only affects dark mode; cards, text and accents keep their colors. Disabled by default. |
 
 ### Why the archive is still limited
 
