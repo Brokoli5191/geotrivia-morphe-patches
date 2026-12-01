@@ -1,3 +1,9 @@
+## [1.3.0](https://github.com/Brokoli5191/geotrivia-morphe-patches/compare/v1.2.0...v1.3.0) (2026-12-01)
+
+### ✨ New Features
+
+* add AMOLED and Pro rewarded ads patches ([15c9439](https://github.com/Brokoli5191/geotrivia-morphe-patches/commit/15c9439cf5de79509f7ec0eb668dc277d2102928))
+
 ## [1.2.0](https://github.com/Brokoli5191/geotrivia-morphe-patches/compare/v1.1.0...v1.2.0) (2026-12-01)
 
 ### ✨ New Features
