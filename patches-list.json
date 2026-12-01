@@ -1,5 +1,60 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "0.0.0",
-  "patches": []
+  "version": "1.0.0",
+  "patches": [
+    {
+      "name": "Disable PairIP license check",
+      "description": "Stops PairIP from validating the Play install/license. Required for every re-signed APK.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.geotrivia",
+          "name": "Geotrivia",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1B5E20",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.3.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock Geotrivia Pro (client-side)",
+      "description": "Unlocks the local Pro entitlement: removes ads and the Pro purchase prompt. Archive access is server-side and is NOT bypassed; archived puzzles still need a real Pro subscription or the normal ad unlock.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.geotrivia",
+          "name": "Geotrivia",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1B5E20",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.3.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    }
+  ]
 }
