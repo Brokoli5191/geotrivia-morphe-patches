@@ -1,4 +1,4 @@
-# Test report (v1.9.7)
+# Test report (v1.9.8)
 
 Tested on 2026-12-01.
 
@@ -17,10 +17,10 @@ Tested on 2026-12-01.
 
 | Test | Result |
 |---|---|
-| Build `patches-1.9.7.mpp` | PASS |
+| Build `patches-1.9.8.mpp` | PASS |
 | Patch bundle signature (`MorpheSig1`) | PASS |
 | Public GitHub source resolves `patches-bundle.json` | PASS |
-| Remote source downloads and verifies v1.9.7 | PASS |
+| Remote source downloads and verifies v1.9.8 | PASS |
 | Apply both patches to 3.3.1 | PASS |
 | Apply both patches to 3.2 with `--force` | PASS |
 | 3.2 without `--force` | Patches correctly skipped as incompatible |
@@ -41,9 +41,9 @@ Tested on 2026-12-01.
 | Pro + rewarded ads patch | PASS: with Pro active, the ad SDK still initializes. Real rewarded ad fill must be tested on a device with Play services |
 | Combined all patches | PASS: PairIP + Pro + archive video + ad privacy + Pro + ads + AMOLED + remove randomize apply together; app starts without a crash; one wide archive button per row; dark background is pure black; archive shows the large `Watch video` action without undertext; no UMP form |
 | Hide action buttons combined | PASS: the same build with Hide game action buttons also starts cleanly; the home screen shows only the game cards |
-| Material You icon patch | PASS: the original blue/green/face/eye colors are mapped to alpha levels (128/80/200/0). Blue renders as medium gray, green as a lighter shade, the face as a darker shade and eye whites as clear. Stored as `drawable/geotrivia_monochrome` and verified in an `AdaptiveIconDrawable` tint render. |
+| Material You icon patch | PASS: blue ocean and white eye backgrounds are transparent; green land and the face are opaque as the themed foreground. The launcher background therefore shows through the ocean instead of using a hardcoded gray. Stored as `drawable/geotrivia_monochrome` and verified in an `AdaptiveIconDrawable` render with a simulated themed background. |
 | Material You icon on 3.3.1 | PASS: the patch no longer depends on the `ic_resume` drawable, which only exists in 3.2 |
-| Release workflow | PASS; v1.9.7 published and downloadable from the public source |
+| Release workflow | PASS; v1.9.8 published and downloadable from the public source |
 
 ## Limitations
 
