@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/Brokoli5191/geotrivia-morphe-patches/compare/v1.0.0...v1.1.0) (2026-12-01)
+
+### ✨ New Features
+
+* restore archive video button ([6323466](https://github.com/Brokoli5191/geotrivia-morphe-patches/commit/632346657a747757fb4c0824757ab598f20852af))
+
 ## 1.0.0 (2026-12-01)
 
 ### ✨ New Features
