@@ -33,10 +33,10 @@ Tested on 2026-12-01.
 | Archive video button patch on 3.3.1 bundle | PASS: byte table verified, SHA-1 footer updated, disassembly shows `archive.watch_video`, watchVideo closure and Play icon |
 | Full 3.3.1 app runtime | PASS: full APK pulled from the test phone (including arm64 libraries) starts on the emulator |
 | Archive UI with new patch | PASS: the archive screen shows the large `Watch video` action and "A complete video unlocks only this puzzle."; no `Pro access unavailable` button |
-| Ad privacy patch | PASS: app starts without the UMP consent form; ad requests are disabled |
+| Ad privacy patch | PASS: app starts without the UMP consent form; ad SDK initializes and requests are forced non-personalized |
 | Screen freeze patch | PASS: app starts and tabs switch without crashing; performance benefit not measured |
 | AMOLED patch | PASS: dark-mode settings/screen background is pure black; cards keep their colors |
-| Pro + rewarded ads patch | Build and startup verified; real rewarded ad fill must be tested on a device with Play services |
+| Pro + rewarded ads patch | Build/startup and ad SDK initialization verified; real rewarded ad fill must be tested on a device with Play services |
 | Release workflow | PASS; v1.0.0 published |
 
 ## Limitations
