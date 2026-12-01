@@ -1,3 +1,9 @@
+## [1.5.0](https://github.com/Brokoli5191/geotrivia-morphe-patches/compare/v1.4.0...v1.5.0) (2026-12-01)
+
+### ✨ New Features
+
+* remove screen freeze patch and align archive video icon ([1888d20](https://github.com/Brokoli5191/geotrivia-morphe-patches/commit/1888d2024839d89f06953fd079dade53ab547ccf))
+
 ## [1.4.0](https://github.com/Brokoli5191/geotrivia-morphe-patches/compare/v1.3.0...v1.4.0) (2026-12-01)
 
 ### ✨ New Features
