@@ -25,7 +25,7 @@ private const val ADS_ENABLED_NOT_OFFSET = 0x0129A525
  */
 @Suppress("unused")
 val proWithRewardedAdsPatch = patch(
-    name = "Pro + rewarded ads (experimental)",
+    name = "Pro + rewarded ads",
     description = "Keeps local Pro but enables ads so rewarded archive videos can load. " +
         "Banners and interstitials may appear. Combine with the ad privacy patch for non-personalized ads.",
     default = false,

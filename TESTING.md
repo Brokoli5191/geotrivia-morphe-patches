@@ -1,4 +1,4 @@
-# Test report (v1.0.1)
+# Test report (v1.7.0)
 
 Tested on 2026-12-01.
 
@@ -11,7 +11,7 @@ Tested on 2026-12-01.
 - Android 15 / API 35 x86_64 emulator with arm64 NDK translation
 - Test inputs:
   - `Geotrivia - v3.3.1.apk` (provided base split, no native libraries)
-  - Geotrivia 3.2 XAPK (complete split bundle used as a runtime proxy)
+  - Complete Geotrivia 3.3.1 installed APK pulled from the test phone (arm64 libraries)
 
 ## Results
 
@@ -32,12 +32,14 @@ Tested on 2026-12-01.
 | Tampered `.mpp` | Rejected while loading |
 | Archive video button patch on 3.3.1 bundle | PASS: byte table verified, SHA-1 footer updated, disassembly shows `archive.watch_video`, watchVideo closure and Play icon |
 | Full 3.3.1 app runtime | PASS: full APK pulled from the test phone (including arm64 libraries) starts on the emulator |
+| Unlock Pro patch | PASS: guest home screen shows no Pro banner; local `geotrivia-home-pro-status` becomes `free:false`; ads are disabled without the Pro + ads patch |
 | Archive UI with new patch | PASS: the archive screen shows the large `Watch video` action and "A complete video unlocks only this puzzle."; no `Pro access unavailable` button |
 | Ad privacy patch | PASS: app starts without the UMP consent form; ad SDK initializes and requests are forced non-personalized |
 | AMOLED patch | PASS: dark-mode settings/screen background is pure black; cards keep their colors |
 | Remove randomize button patch | PASS: one archive button per game row; it fills the freed width |
-| Pro + rewarded ads patch | Build/startup and ad SDK initialization verified; real rewarded ad fill must be tested on a device with Play services |
-| Release workflow | PASS; v1.0.0 published |
+| Pro + rewarded ads patch | PASS: with Pro active, the ad SDK still initializes. Real rewarded ad fill must be tested on a device with Play services |
+| Combined all patches | PASS: PairIP + Pro + archive video + ad privacy + Pro + ads + AMOLED + remove randomize apply together; app starts without a crash; one wide archive button per row; dark background is pure black; archive shows the large `Watch video` action; no UMP form |
+| Release workflow | PASS; v1.0.0 through v1.6.0 published; v1.7.0 validated through the same workflow |
 
 ## Limitations
 
@@ -47,9 +49,10 @@ Tested on 2026-12-01.
 - The archive test used the real 3.3.1 app on an Android 15 x86_64 emulator with
   arm64 NDK translation. The archive screen showed the restored `Watch video`
   action. The actual rewarded-video playback was not completed in the emulator.
-- RevenueCat was not configured on the emulator because it has no Play Store
-  installation/offerings. The local entitlement map was therefore verified
-  directly instead of through the paywall UI.
+- RevenueCat was not configured on the emulator because its Play services are
+  outdated. The Pro patch therefore also forces the local `hasPro` flag in the
+  Hermes bundle, and the native entitlement map hook is still applied. The
+  guest-session Pro state and the removed Pro banner were verified at runtime.
 - The normal per-puzzle ad unlock and the server-side archive check are not
   bypassed by design. An archived game can still return HTTP 403 without a real
   server-side Pro entitlement.

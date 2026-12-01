@@ -10,10 +10,10 @@ contain or distribute the app itself.
 | Patch | What it does | Important limitation |
 |---|---|---|
 | **Disable PairIP license check** | Stops Google's PairIP license validation. Required for any re-signed/sideloaded build. | This is the only PairIP bypass. It does not unlock anything by itself. |
-| **Unlock Geotrivia Pro (client-side)** | Makes RevenueCat report an active `Geotrivia Pro` entitlement, which removes ads and the Pro purchase prompt. | The archive is **server-side**. This patch does **not** fake ad rewards, purchases or server proofs. Archived puzzles can still return HTTP 403 unless the account has a real server-side Pro entitlement. |
+| **Unlock Geotrivia Pro (client-side)** | Forces the local Pro state, including guest sessions, so ads and the Pro banner/purchase prompt are gone. | The archive is **server-side**. This patch does **not** fake ad rewards, purchases or server proofs. Archived puzzles can still return HTTP 403 unless the account has a real server-side Pro entitlement. |
 | **Restore archive video button** | Makes the normal rewarded-video unlock action the primary archive button when the server archive proof is unavailable. | Requires a real rewarded video. It does not fake an ad completion or bypass the server check. |
 | **Ad privacy: auto-decline consent** | Skips the UMP consent form and reports every consent and legitimate-interest choice as off. | Ads stay enabled and are requested as non-personalized. |
-| **Pro + rewarded ads (experimental)** | Keeps local Pro but enables the ad stack so rewarded archive videos can load. | Gives up the ad-free part of Pro; banners/interstitials may appear. Combine with the ad privacy patch for non-personalized ads. |
+| **Pro + rewarded ads** | Keeps local Pro but enables the ad stack so rewarded archive videos can load. | Gives up the ad-free part of Pro; banners/interstitials may appear. Combine with the ad privacy patch for non-personalized ads. |
 | **AMOLED dark background** | Changes the dark-mode canvas background to pure black. | Only affects dark mode; cards, text and accents keep their colors. Disabled by default. |
 | **Remove randomize button** | Removes the randomize button from the game action row; the archive button expands into the freed space. | Disabled by default. |
 
