@@ -15,6 +15,7 @@ contain or distribute the app itself.
 | **Ad privacy: auto-decline consent** | Skips the UMP consent form and reports every consent and legitimate-interest choice as off. | Ads stay enabled and are requested as non-personalized. |
 | **Pro + rewarded ads (experimental)** | Keeps local Pro but enables the ad stack so rewarded archive videos can load. | Gives up the ad-free part of Pro; banners/interstitials may appear. Combine with the ad privacy patch for non-personalized ads. |
 | **AMOLED dark background** | Changes the dark-mode canvas background to pure black. | Only affects dark mode; cards, text and accents keep their colors. Disabled by default. |
+| **Remove randomize button** | Removes the randomize button from the game action row; the archive button expands into the freed space. | Disabled by default. |
 
 ### Why the archive is still limited
 

@@ -35,6 +35,7 @@ Tested on 2026-12-01.
 | Archive UI with new patch | PASS: the archive screen shows the large `Watch video` action and "A complete video unlocks only this puzzle."; no `Pro access unavailable` button |
 | Ad privacy patch | PASS: app starts without the UMP consent form; ad SDK initializes and requests are forced non-personalized |
 | AMOLED patch | PASS: dark-mode settings/screen background is pure black; cards keep their colors |
+| Remove randomize button patch | PASS: one archive button per game row; it fills the freed width |
 | Pro + rewarded ads patch | Build/startup and ad SDK initialization verified; real rewarded ad fill must be tested on a device with Play services |
 | Release workflow | PASS; v1.0.0 published |
 
