@@ -1,3 +1,9 @@
+## [1.7.0](https://github.com/Brokoli5191/geotrivia-morphe-patches/compare/v1.6.0...v1.7.0) (2026-12-01)
+
+### ✨ New Features
+
+* force local Pro for guest sessions; drop experimental label ([4eab44a](https://github.com/Brokoli5191/geotrivia-morphe-patches/commit/4eab44a6470411ddfa11af2d8eb671a473f3edac))
+
 ## [1.6.0](https://github.com/Brokoli5191/geotrivia-morphe-patches/compare/v1.5.0...v1.6.0) (2026-12-01)
 
 ### ✨ New Features
