@@ -1,3 +1,9 @@
+## [1.9.0](https://github.com/Brokoli5191/geotrivia-morphe-patches/compare/v1.8.0...v1.9.0) (2026-12-01)
+
+### ✨ New Features
+
+* add Material You monochrome launcher icon ([10abb37](https://github.com/Brokoli5191/geotrivia-morphe-patches/commit/10abb373fd2dc9535d0077a6b578560109e324aa))
+
 ## [1.8.0](https://github.com/Brokoli5191/geotrivia-morphe-patches/compare/v1.7.0...v1.8.0) (2026-12-01)
 
 ### ✨ New Features

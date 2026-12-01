@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "patches": [
     {
       "name": "AMOLED dark background",
@@ -86,6 +86,33 @@
     {
       "name": "Hide game action buttons",
       "description": "Removes the randomize and archive buttons below each game tile on the home screen. The game cards remain playable. Disabled by default.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.geotrivia",
+          "name": "Geotrivia",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1B5E20",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.3.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Material You icon",
+      "description": "Adds a monochrome globe layer to the adaptive launcher icon so Android 13+ can render the Geotrivia icon in the Material You theme colors.",
       "default": false,
       "category": null,
       "compatiblePackages": [
