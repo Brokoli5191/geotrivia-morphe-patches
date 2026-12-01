@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-01T12:08:42",
-  "description": "## [1.5.0](https://github.com/Brokoli5191/geotrivia-morphe-patches/compare/v1.4.0...v1.5.0) (2026-12-01)\n\n### ✨ New Features\n\n* remove screen freeze patch and align archive video icon ([1888d20](https://github.com/Brokoli5191/geotrivia-morphe-patches/commit/1888d2024839d89f06953fd079dade53ab547ccf))",
-  "download_url": "https://github.com/Brokoli5191/geotrivia-morphe-patches/releases/download/v1.5.0/patches-1.5.0.mpp",
+  "created_at": "2026-12-01T12:13:52",
+  "description": "## [1.6.0](https://github.com/Brokoli5191/geotrivia-morphe-patches/compare/v1.5.0...v1.6.0) (2026-12-01)\n\n### ✨ New Features\n\n* remove randomize button and widen archive action ([402b5e3](https://github.com/Brokoli5191/geotrivia-morphe-patches/commit/402b5e3d2e6b629fbde3cc94af117d49c791efb3))",
+  "download_url": "https://github.com/Brokoli5191/geotrivia-morphe-patches/releases/download/v1.6.0/patches-1.6.0.mpp",
   "signature_download_url": "",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "public_key": "WQw5dI47w2HxebyE7Y09yU4PTC1QnTisthC8ZMD9gBc="
 }
