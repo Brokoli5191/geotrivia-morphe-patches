@@ -1,4 +1,4 @@
-# Test report (v1.9.1)
+# Test report (v1.9.2)
 
 Tested on 2026-12-01.
 
@@ -17,10 +17,10 @@ Tested on 2026-12-01.
 
 | Test | Result |
 |---|---|
-| Build `patches-1.9.1.mpp` | PASS |
+| Build `patches-1.9.2.mpp` | PASS |
 | Patch bundle signature (`MorpheSig1`) | PASS |
 | Public GitHub source resolves `patches-bundle.json` | PASS |
-| Remote source downloads and verifies v1.9.1 | PASS |
+| Remote source downloads and verifies v1.9.2 | PASS |
 | Apply both patches to 3.3.1 | PASS |
 | Apply both patches to 3.2 with `--force` | PASS |
 | 3.2 without `--force` | Patches correctly skipped as incompatible |
@@ -41,8 +41,8 @@ Tested on 2026-12-01.
 | Pro + rewarded ads patch | PASS: with Pro active, the ad SDK still initializes. Real rewarded ad fill must be tested on a device with Play services |
 | Combined all patches | PASS: PairIP + Pro + archive video + ad privacy + Pro + ads + AMOLED + remove randomize apply together; app starts without a crash; one wide archive button per row; dark background is pure black; archive shows the large `Watch video` action without undertext; no UMP form |
 | Hide action buttons combined | PASS: the same build with Hide game action buttons also starts cleanly; the home screen shows only the game cards |
-| Material You icon patch | PASS: both adaptive icons contain `<monochrome android:drawable="@drawable/globe">`; the monochrome layer renders as a clean globe outline in an `AdaptiveIconDrawable` render; the combined patched APK installs and starts |
-| Release workflow | PASS; v1.9.1 published and downloadable from the public source |
+| Material You icon patch | PASS: the real launcher foreground is converted to grayscale, stored in the existing `ic_resume` drawable slot and referenced as the adaptive-icon monochrome layer; the `AdaptiveIconDrawable` render shows the actual Geotrivia face; the combined patched APK installs and starts |
+| Release workflow | PASS; v1.9.2 published and downloadable from the public source |
 
 ## Limitations
 
@@ -61,5 +61,5 @@ Tested on 2026-12-01.
   server-side Pro entitlement.
 - The emulator launcher did not recolor any app when its Themed icons toggle was
   enabled, so the icon patch was verified by rendering the patched
-  `AdaptiveIconDrawable` monochrome layer in the emulator, not by a launcher
-  screenshot.
+  `AdaptiveIconDrawable` monochrome layer in the emulator (the real logo in
+  grayscale), not by a launcher screenshot.
