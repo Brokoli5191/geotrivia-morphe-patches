@@ -1,3 +1,9 @@
+## [1.9.1](https://github.com/Brokoli5191/geotrivia-morphe-patches/compare/v1.9.0...v1.9.1) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* use a clean globe outline for the Material You icon ([f491559](https://github.com/Brokoli5191/geotrivia-morphe-patches/commit/f491559e658ac65a6a87c977134a3065c4cb4169))
+
 ## [1.9.0](https://github.com/Brokoli5191/geotrivia-morphe-patches/compare/v1.8.0...v1.9.0) (2026-12-01)
 
 ### ✨ New Features
