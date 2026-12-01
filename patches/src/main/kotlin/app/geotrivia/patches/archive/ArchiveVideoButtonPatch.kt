@@ -39,19 +39,19 @@ private val patchTable = listOf(
         bytes(0x69, 0x6B),
         "archive Pro button label",
     ),
-    // "archive.pro_benefits" -> "archive.reward_hint"
+    // "archive.pro_benefits" -> "" (no undertext on the watch-video button)
     BundleBytePatch(
         0x11A,
         bytes(0xE9, 0x36),
-        bytes(0xDE, 0x68),
-        "archive free button caption",
+        bytes(0x31, 0xA1),
+        "archive free button empty caption",
     ),
-    // "subscription.errors.access_sync" -> "archive.reward_hint"
+    // "subscription.errors.access_sync" -> "" (no undertext)
     BundleBytePatch(
         0x125,
         bytes(0x6C, 0x40),
-        bytes(0xDE, 0x68),
-        "archive Pro button caption",
+        bytes(0x31, 0xA1),
+        "archive Pro button empty caption",
     ),
     // The secondary rewarded-video button is redundant once the primary
     // button is the video action. LoadConstUInt8 r7, 0 replaces the
@@ -70,12 +70,12 @@ private val patchTable = listOf(
         bytes(0x0D, 0xA8),
         "archive main button onPress",
     ),
-    // "subscription.errors.access_sync_title" -> "archive.reward_hint"
+    // "subscription.errors.access_sync_title" -> "" (no undertext)
     BundleBytePatch(
         0x87C,
         bytes(0x6D, 0x40),
-        bytes(0xDE, 0x68),
-        "archive unlock caption",
+        bytes(0x31, 0xA1),
+        "archive unlock empty caption",
     ),
     // Crown icon -> Play icon in the non-offer action.
     BundleBytePatch(

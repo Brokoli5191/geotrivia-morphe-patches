@@ -19,6 +19,11 @@ private const val SHA1_SIZE = 20
 // the RevenueCat session.
 private const val HAS_PRO_FLAG_OFFSET = 0x0120CC71
 
+// SettingsScreen in Geotrivia 3.3.1. The logged-in subscription group
+// renders the "Geotrivia Pro" row and the "Restore purchases" row. Making
+// the branch unconditional skips that whole group.
+private const val SETTINGS_SUBSCRIPTION_OFFSET = 0x0140262F
+
 /**
  * Makes the app report an active local "Geotrivia Pro" state:
  *
@@ -81,6 +86,22 @@ val unlockProPatch = patch(
             throw PatchException("Unexpected useRevenueCat hasPro bytecode.")
         }
         newHasPro.copyInto(bytes, HAS_PRO_FLAG_OFFSET)
+
+        // JmpFalseLong r20, +487 -> JmpLong +487 (skip the subscription group)
+        val oldSubscription = byteArrayOf(
+            0x93.toByte(), 0xE7.toByte(), 0x01, 0x00, 0x00, 0x14,
+        )
+        val newSubscription = byteArrayOf(
+            0x8F.toByte(), 0xE7.toByte(), 0x01, 0x00, 0x00, 0x00,
+        )
+        val currentSubscription = bytes.copyOfRange(
+            SETTINGS_SUBSCRIPTION_OFFSET,
+            SETTINGS_SUBSCRIPTION_OFFSET + oldSubscription.size,
+        )
+        if (!currentSubscription.contentEquals(oldSubscription)) {
+            throw PatchException("Unexpected SettingsScreen subscription bytecode.")
+        }
+        newSubscription.copyInto(bytes, SETTINGS_SUBSCRIPTION_OFFSET)
 
         val newHash = digest.digest(bytes.copyOfRange(0, bytes.size - SHA1_SIZE))
         newHash.copyInto(bytes, bytes.size - SHA1_SIZE)

@@ -1,4 +1,4 @@
-# Test report (v1.7.0)
+# Test report (v1.8.0)
 
 Tested on 2026-12-01.
 
@@ -17,7 +17,7 @@ Tested on 2026-12-01.
 
 | Test | Result |
 |---|---|
-| Build `patches-1.7.0.mpp` | PASS |
+| Build `patches-1.8.0.mpp` | PASS |
 | Patch bundle signature (`MorpheSig1`) | PASS |
 | Public GitHub source resolves `patches-bundle.json` | PASS |
 | Remote source downloads and verifies v1.7.0 | PASS |
@@ -33,12 +33,14 @@ Tested on 2026-12-01.
 | Archive video button patch on 3.3.1 bundle | PASS: byte table verified, SHA-1 footer updated, disassembly shows `archive.watch_video`, watchVideo closure and Play icon |
 | Full 3.3.1 app runtime | PASS: full APK pulled from the test phone (including arm64 libraries) starts on the emulator |
 | Unlock Pro patch | PASS: guest home screen shows no Pro banner; local `geotrivia-home-pro-status` becomes `free:false`; ads are disabled without the Pro + ads patch |
-| Archive UI with new patch | PASS: the archive screen shows the large `Watch video` action and "A complete video unlocks only this puzzle."; no `Pro access unavailable` button |
+| Archive UI with new patch | PASS: the archive screen shows the large `Watch video` action without the undertext; no `Pro access unavailable` button |
 | Ad privacy patch | PASS: app starts without the UMP consent form; ad SDK initializes and requests are forced non-personalized |
 | AMOLED patch | PASS: dark-mode settings/screen background is pure black; cards keep their colors |
 | Remove randomize button patch | PASS: one archive button per game row; it fills the freed width |
+| Hide game action buttons patch | PASS: the complete randomize/archive row is gone; the game cards remain playable |
 | Pro + rewarded ads patch | PASS: with Pro active, the ad SDK still initializes. Real rewarded ad fill must be tested on a device with Play services |
-| Combined all patches | PASS: PairIP + Pro + archive video + ad privacy + Pro + ads + AMOLED + remove randomize apply together; app starts without a crash; one wide archive button per row; dark background is pure black; archive shows the large `Watch video` action; no UMP form |
+| Combined all patches | PASS: PairIP + Pro + archive video + ad privacy + Pro + ads + AMOLED + remove randomize apply together; app starts without a crash; one wide archive button per row; dark background is pure black; archive shows the large `Watch video` action without undertext; no UMP form |
+| Hide action buttons combined | PASS: the same build with Hide game action buttons also starts cleanly; the home screen shows only the game cards |
 | Release workflow | PASS; v1.7.0 published and downloadable from the public source |
 
 ## Limitations
