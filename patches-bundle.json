@@ -1,8 +1,8 @@
 {
-    "created_at": "2026-12-01T15:45:09",
-    "description": "## Fix\n\n- **Material You icon:** replaced the filled globe glyph that was cropped into a puzzle-piece shape with a clean globe-outline mask. It is scaled into the adaptive-icon safe zone, so the themed icon looks like a globe instead of a clipped fragment.\n\nThe original colored launcher icon is unchanged. Material You themed icons are monochrome by design; the normal icon still uses the original colors.",
-    "download_url": "https://github.com/Brokoli5191/geotrivia-morphe-patches/releases/download/v1.9.1/patches-1.9.1.mpp",
+    "created_at": "2026-12-01T15:55:46",
+    "description": "## Fix\n\n- **Material You icon:** the monochrome layer now uses the **real Geotrivia foreground artwork**, converted to grayscale, instead of a hand-drawn globe outline. The normal colored launcher icon is untouched.\n\nThe grayscale layer is installed in an unused drawable slot and referenced by both adaptive icons. The patch is still disabled by default.\n\nIf your launcher has themed icons enabled, it should now show the actual Geotrivia globe face in grays instead of the clipped puzzle-piece shape from v1.9.0.",
+    "download_url": "https://github.com/Brokoli5191/geotrivia-morphe-patches/releases/download/v1.9.2/patches-1.9.2.mpp",
     "signature_download_url": "",
-    "version": "1.9.1",
+    "version": "1.9.2",
     "public_key": "WQw5dI47w2HxebyE7Y09yU4PTC1QnTisthC8ZMD9gBc="
 }
