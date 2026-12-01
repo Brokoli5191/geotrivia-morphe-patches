@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.9.3",
+  "version": "1.9.4",
   "patches": [
     {
       "name": "AMOLED dark background",
@@ -112,7 +112,7 @@
     },
     {
       "name": "Material You icon",
-      "description": "Uses the real Geotrivia launcher artwork as a grayscale Material You monochrome layer. The normal colored icon is unchanged.",
+      "description": "Adds a monochrome alpha silhouette of the real Geotrivia launcher artwork so Android 13+ can tint it with the Material You theme colors. The normal colored icon is unchanged.",
       "default": false,
       "category": null,
       "compatiblePackages": [

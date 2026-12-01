@@ -1,3 +1,10 @@
+## [1.9.4](https://github.com/Brokoli5191/geotrivia-morphe-patches/compare/v1.9.3...v1.9.4) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* render the Material You icon as a tinted alpha silhouette instead of an opaque black disc
+* store the monochrome drawable in a new resource so the icon patch also applies to 3.3.1
+
 ## [1.9.1](https://github.com/Brokoli5191/geotrivia-morphe-patches/compare/v1.9.0...v1.9.1) (2026-12-01)
 
 ### 🐛 Bug Fixes
