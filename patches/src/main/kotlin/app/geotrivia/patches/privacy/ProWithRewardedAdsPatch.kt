@@ -20,13 +20,14 @@ private const val ADS_ENABLED_NOT_OFFSET = 0x0129A525
  * archive video can load. This intentionally gives up the "no ads" part of
  * Pro; banners and interstitials may also appear.
  *
- * Do not combine this with the "Ad privacy: disable consent and ads" patch.
+ * Combine it with the "Ad privacy: auto-decline consent" patch to keep the
+ * ad requests non-personalized.
  */
 @Suppress("unused")
 val proWithRewardedAdsPatch = patch(
     name = "Pro + rewarded ads (experimental)",
     description = "Keeps local Pro but enables ads so rewarded archive videos can load. " +
-        "Banners and interstitials may appear. Do not combine with the ad privacy patch.",
+        "Banners and interstitials may appear. Combine with the ad privacy patch for non-personalized ads.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_GEOTRIVIA)
