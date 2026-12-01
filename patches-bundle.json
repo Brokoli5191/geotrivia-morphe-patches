@@ -1,8 +1,8 @@
 {
-    "created_at": "2026-12-01T18:04:24",
-    "description": "## Fix\n\n- **Material You icon:** the blue area of the original Geotrivia icon is now fully opaque, so the launcher paints it with the exact standard Material You theme color. Green and the face keep lower alpha levels and become distinct shades.\n\nThis keeps the real logo while making the main globe surface use the theme color you selected.",
-    "download_url": "https://github.com/Brokoli5191/geotrivia-morphe-patches/releases/download/v1.9.6/patches-1.9.6.mpp",
+    "created_at": "2026-12-01T18:10:43",
+    "description": "## Fix\n\n- **Material You icon:** the blue area now uses a half-opaque alpha level, producing the same medium-gray foreground as the other themed icons instead of solid black. Green is a lighter shade and the face a darker shade.",
+    "download_url": "https://github.com/Brokoli5191/geotrivia-morphe-patches/releases/download/v1.9.7/patches-1.9.7.mpp",
     "signature_download_url": "",
-    "version": "1.9.6",
+    "version": "1.9.7",
     "public_key": "WQw5dI47w2HxebyE7Y09yU4PTC1QnTisthC8ZMD9gBc="
 }
