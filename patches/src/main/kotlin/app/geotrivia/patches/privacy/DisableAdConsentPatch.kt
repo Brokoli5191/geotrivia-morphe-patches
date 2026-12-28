@@ -3,7 +3,12 @@ package app.geotrivia.patches.privacy
 import app.geotrivia.patches.shared.Constants.COMPATIBILITY_GEOTRIVIA
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.string
+import app.morphe.patcher.util.getFreeRegisterProvider
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 
 private const val CONSENT_MODULE = "Lio/invertase/googlemobileads/ReactNativeGoogleMobileAdsConsentModule;"
 
@@ -58,11 +63,14 @@ private object ShowPrivacyOptionsFormFingerprint : Fingerprint(
     parameters = listOf("Lcom/facebook/react/bridge/Promise;"),
 )
 
+// The class, the method and the type it returns have obfuscated names that can change with every
+// app update. The name of the option it reads from the JS side stays the same.
 private object AdRequestBuilderFingerprint : Fingerprint(
-    definingClass = "Lio/invertase/googlemobileads/d;",
-    name = "a",
-    returnType = "Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;",
     parameters = listOf("Lcom/facebook/react/bridge/ReadableMap;"),
+    filters = listOf(
+        methodCall(definingClass = "Landroid/os/Bundle;", name = "<init>"),
+        string("requestNonPersonalizedAdsOnly"),
+    ),
 )
 
 /**
@@ -103,23 +111,29 @@ val disableAdConsentPatch = patch(
             """,
         )
 
-        LoadFormFingerprint.method.addInstructions(
+        // The app expects the consent information as the result of these calls.
+        // getConsentInfo resolves the promise with what is returned above.
+        RequestInfoFingerprint.method.addInstructions(
             0,
             """
-                const/4 v0, 0x0
-                invoke-interface {p1, v0}, Lcom/facebook/react/bridge/Promise;->resolve(Ljava/lang/Object;)V
+                invoke-virtual {p0, p2}, $CONSENT_MODULE->getConsentInfo(Lcom/facebook/react/bridge/Promise;)V
                 return-void
             """,
         )
 
-        RequestInfoFingerprint.method.addInstructions(
-            0,
-            """
-                const/4 v0, 0x0
-                invoke-interface {p2, v0}, Lcom/facebook/react/bridge/Promise;->resolve(Ljava/lang/Object;)V
-                return-void
-            """,
-        )
+        listOf(
+            LoadFormFingerprint,
+            ShowFormFingerprint,
+            ShowPrivacyOptionsFormFingerprint,
+        ).forEach { fingerprint ->
+            fingerprint.method.addInstructions(
+                0,
+                """
+                    invoke-virtual {p0, p1}, $CONSENT_MODULE->getConsentInfo(Lcom/facebook/react/bridge/Promise;)V
+                    return-void
+                """,
+            )
+        }
 
         PurposeConsentsFingerprint.method.addInstructions(
             0,
@@ -139,33 +153,23 @@ val disableAdConsentPatch = patch(
             """,
         )
 
-        ShowFormFingerprint.method.addInstructions(
-            0,
-            """
-                const/4 v0, 0x0
-                invoke-interface {p1, v0}, Lcom/facebook/react/bridge/Promise;->resolve(Ljava/lang/Object;)V
-                return-void
-            """,
-        )
-
-        ShowPrivacyOptionsFormFingerprint.method.addInstructions(
-            0,
-            """
-                const/4 v0, 0x0
-                invoke-interface {p1, v0}, Lcom/facebook/react/bridge/Promise;->resolve(Ljava/lang/Object;)V
-                return-void
-            """,
-        )
-
         // Force "npa" into every AdManagerAdRequest bundle. This is a second
         // safeguard in case the JS layer does not propagate the all-off flags.
-        AdRequestBuilderFingerprint.method.addInstructions(
-            4,
-            """
-                const-string v2, "npa"
-                const-string v3, "1"
-                invoke-virtual {v1, v2, v3}, Landroid/os/BaseBundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
-            """,
-        )
+        AdRequestBuilderFingerprint.method.apply {
+            val index = AdRequestBuilderFingerprint.instructionMatches.first().index
+            val extras = getInstruction<FiveRegisterInstruction>(index).registerC
+            val freeRegisters = getFreeRegisterProvider(index + 1, 2, extras)
+            val key = freeRegisters.getFreeRegister4Bit()
+            val value = freeRegisters.getFreeRegister4Bit()
+
+            addInstructions(
+                index + 1,
+                """
+                    const-string v$key, "npa"
+                    const-string v$value, "1"
+                    invoke-virtual {v$extras, v$key, v$value}, Landroid/os/BaseBundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
+                """,
+            )
+        }
     }
 }
