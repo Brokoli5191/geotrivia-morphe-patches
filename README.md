@@ -100,7 +100,9 @@ hand.
   and **AMOLED dark background** look up what they change by name in any other app
   version, so they may keep working after an update. If something is not found, they
   stop with an error or log a warning. The other patches that edit the Hermes bundle
-  only accept 3.3.1.
+  only accept 3.3.1 and stop the whole run. **Unlock Geotrivia Pro** and
+  **Restore archive video button** are among them and on by default, so turn them off
+  for any other version.
 
 ## License
 

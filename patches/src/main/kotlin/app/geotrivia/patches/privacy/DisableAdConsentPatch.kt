@@ -63,8 +63,8 @@ private object ShowPrivacyOptionsFormFingerprint : Fingerprint(
     parameters = listOf("Lcom/facebook/react/bridge/Promise;"),
 )
 
-// The class, the method and the type it returns have obfuscated names that can change with every
-// app update. The name of the option it reads from the JS side stays the same.
+// The class, the method and the type it returns can get new obfuscated names with every app update.
+// The name of the option it reads from the JS side stays the same.
 private object AdRequestBuilderFingerprint : Fingerprint(
     parameters = listOf("Lcom/facebook/react/bridge/ReadableMap;"),
     filters = listOf(

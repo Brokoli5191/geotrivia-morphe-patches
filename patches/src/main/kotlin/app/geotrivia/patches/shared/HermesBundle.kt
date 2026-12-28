@@ -1,5 +1,6 @@
 package app.geotrivia.patches.shared
 
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.resourceFile
 import java.nio.ByteBuffer
@@ -19,8 +20,8 @@ private const val OVERFLOWED = 0x20
 // Largest offset that fits into an entry of the string table.
 private const val MAX_STRING_OFFSET = 0x7FFFFF
 
-// The Logger of morphe-library only prints messages of loggers whose names start with app.morphe.
-internal val logger: Logger = Logger.getLogger("app.morphe.geotrivia")
+// The window of Morphe Desktop only shows messages of loggers below app.morphe.patcher.
+internal val logger: Logger = Logger.getLogger(Patch::class.java.name)
 
 /**
  * What differs between the versions of the bytecode format, as far as the patches need it.
@@ -36,10 +37,11 @@ private enum class HermesFormat(
     val ret: Byte,
     val loadConstNull: Byte,
     val jmpFalse: Byte,
+    val getByIdShort: Byte,
 ) {
-    V96(96, 16, 15, 17, 8, 0x0B, 0x5C, 0x77, 0x92.toByte()),
-    V98(98, 12, 14, 8, 12, 0x13, 0x76, 0x94.toByte(), 0xB2.toByte()),
-    V99(99, 12, 14, 8, 12, 0x13, 0x76, 0x94.toByte(), 0xB3.toByte()),
+    V96(96, 16, 15, 17, 8, 0x0B, 0x5C, 0x77, 0x92.toByte(), 0x36),
+    V98(98, 12, 14, 8, 12, 0x13, 0x76, 0x94.toByte(), 0xB2.toByte(), 0x44),
+    V99(99, 12, 14, 8, 12, 0x13, 0x76, 0x94.toByte(), 0xB3.toByte(), 0x44),
 }
 
 /**
@@ -97,29 +99,40 @@ internal class HermesBundle(private val bytes: ByteArray) {
     /** Lets [functionName] return null right away. A component then renders nothing. */
     fun returnNull(functionName: String) {
         val function = findFunction(functionName)
-            ?: throw PatchException("Found no unique function $functionName in this app version.")
+        // Opcode 0 is Unreachable. Without it, the rest would start in the middle of an instruction,
+        // which a JIT could trip over.
+        bytes.fill(0, function.first, function.last + 1)
         byteArrayOf(format.loadConstNull, 0, format.ret, 0).copyInto(bytes, function.first)
     }
 
     /**
-     * Makes the only `a && !b` of [functionName] false. Hermes compiles it to:
+     * Makes every `a && !b` in [functionName] false if `b` is the property [negated].
+     * Hermes compiles it to:
      *
-     *     JmpFalse +6, rX    a is in rX and stays the result if it is false
+     *     JmpFalse +6, rA    skips the Not, so a stays the result
      *     Not rX, rB
      *
-     * The Not only runs while rX is true, so `Not rX, rX` is always false.
+     * The Not only runs while rA is true, so `Not rX, rA` is always false.
      *
-     * @return Whether there is such a function with exactly one such expression.
+     * It is not always visible where rB comes from, for example if a closure uses `b` too. In that
+     * case the function may only have one such expression.
+     *
+     * @return Whether it is certain that `b` is [negated].
      */
-    fun makeAndNotFalse(functionName: String): Boolean {
-        val function = findFunction(functionName) ?: return false
-        val jump = (function.first..function.last - 5).filter {
-            bytes[it] == format.jmpFalse && bytes[it + 1] == 6.toByte() &&
-                bytes[it + 3] == format.not && bytes[it + 4] == bytes[it + 2]
-        }.singleOrNull() ?: return false
+    fun makeAndNotFalse(functionName: String, negated: String): Boolean {
+        val function = findFunction(functionName)
+        val negatedIds = findStrings(negated)
+        val jumps = (function.first..function.last - 5).filter {
+            bytes[it] == format.jmpFalse && bytes[it + 1] == 6.toByte() && bytes[it + 3] == format.not
+        }
+        val certain = jumps.filter { lastLoadedProperty(function.first until it, bytes[it + 5]) in negatedIds }
+        val matches = certain.ifEmpty { listOfNotNull(jumps.singleOrNull()) }
+        if (matches.isEmpty()) {
+            throw PatchException("Found no unique `a && !$negated` in $functionName in this app version.")
+        }
 
-        bytes[jump + 5] = bytes[jump + 2]
-        return true
+        matches.forEach { bytes[it + 5] = bytes[it + 2] }
+        return certain.isNotEmpty()
     }
 
     /**
@@ -184,25 +197,32 @@ internal class HermesBundle(private val bytes: ByteArray) {
     }
 
     /**
-     * Finds the bytecode of the function called [name].
-     *
-     * @return Null if there is no such function, more than one, or if other functions use the same
-     * bytecode. Hermes stores identical functions only once.
+     * Finds the bytecode of the only function called [name]. No other function may use the same
+     * bytecode, because Hermes stores identical functions only once.
      */
-    private fun findFunction(name: String): IntRange? {
-        val text = name.toByteArray(Charsets.US_ASCII)
-        val nameIds = mutableSetOf<Int>()
-        forEachString { id, start, length ->
-            if (length == text.size && isAt(start, text)) nameIds += id
-        }
-
+    private fun findFunction(name: String): IntRange {
+        val nameIds = findStrings(name)
         val matches = mutableListOf<IntRange>()
         forEachFunction { nameId, code -> if (nameId in nameIds) matches += code }
-        val function = matches.singleOrNull() ?: return null
+        val function = matches.singleOrNull()
 
         var users = 0
-        forEachFunction { _, code -> if (code.first == function.first) users++ }
-        return function.takeIf { users == 1 }
+        forEachFunction { _, code -> if (code.first == function?.first) users++ }
+        return function?.takeIf { users == 1 }
+            ?: throw PatchException("Found no unique function $name in this app version.")
+    }
+
+    /** The string ID of the property that [code] loads into [register] last. */
+    private fun lastLoadedProperty(code: IntRange, register: Byte): Int? {
+        // The opcodes of GetByIdShort, GetById and GetByIdLong follow each other. They only differ
+        // in the size of the ID.
+        val load = code.lastOrNull { bytes[it + 1] == register && bytes[it] - format.getByIdShort in 0..2 }
+            ?: return null
+        return when (bytes[load] - format.getByIdShort) {
+            0 -> bytes[load + 4].toInt() and 0xFF
+            1 -> data.getShort(load + 4).toInt() and 0xFFFF
+            else -> data.getInt(load + 4)
+        }
     }
 
     private inline fun forEachFunction(action: (nameId: Int, code: IntRange) -> Unit) {
@@ -227,6 +247,16 @@ internal class HermesBundle(private val bytes: ByteArray) {
                 action(largeNameId, largeOffset until largeOffset + largeSize)
             }
         }
+    }
+
+    /** The IDs of all strings that are exactly [text]. */
+    private fun findStrings(text: String): Set<Int> {
+        val expected = text.toByteArray(Charsets.US_ASCII)
+        val ids = mutableSetOf<Int>()
+        forEachString { id, start, length ->
+            if (length == expected.size && isAt(start, expected)) ids += id
+        }
+        return ids
     }
 
     /** Visits all ASCII strings. The text of UTF-16 strings is stored separately from these. */

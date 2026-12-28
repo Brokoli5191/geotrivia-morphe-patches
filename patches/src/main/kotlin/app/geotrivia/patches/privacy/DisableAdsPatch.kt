@@ -49,7 +49,11 @@ val disableAdsPatch = patch(
                 return@editHermesBundle
             }
 
-            // The switch of another build may work differently, so the ad SDK is blocked as well.
+            if (!makeAndNotFalse("GoogleMobileAdsProvider", "hasPro")) {
+                logger.warning("It is not certain that the right ad switch was found. Check whether ads still appear.")
+            }
+
+            // Another build may start the ad SDK without asking the switch.
             InitializeAdsFingerprint.method.addInstructions(
                 0,
                 """
@@ -58,9 +62,6 @@ val disableAdsPatch = patch(
                     return-void
                 """,
             )
-            if (!makeAndNotFalse("GoogleMobileAdsProvider")) {
-                logger.warning("The ad switch was not found in this app version. Only the ad SDK is blocked.")
-            }
         }
     }
 }
