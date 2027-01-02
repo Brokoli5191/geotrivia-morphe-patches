@@ -47,14 +47,18 @@ intact. The normal per-puzzle ad unlock only works while ads are on. **Disable a
    3.3.1, even if Morphe Manager offers an app update.
 4. Without Expert mode, Morphe Manager applies the default patches and starts as soon as you
    have selected the APK. For 3.5.2 these are **Disable PairIP license check**,
-   **Disable ads** and **Hide Pro promotions**. If you want any other patch, turn on Expert
-   mode first (Settings > Patching).
+   **Disable ads** and **Hide Pro promotions**. If you want any other patch, or want to leave
+   one of these out, turn on Expert mode first (Settings > Patching). For example, leave out
+   **Disable ads** if you want to unlock archive games with a video.
 5. Select the original Geotrivia APK (or a split bundle such as `.apks`, `.apkm`
    or `.xapk`; Morphe Manager merges split bundles). The `base.apk` of a split bundle is not
    enough on its own, because the native libraries are in the other parts.
 6. In Expert mode, select the patches you want and keep **Disable PairIP license check**
-   selected. If you patched 3.3.1 in Expert mode before, patches that only support 3.3.1 can
-   still be selected for 3.5.2. Tap **Deselect them**, otherwise patching fails.
+   selected. If you used Expert mode before, Morphe Manager starts with your old selection:
+   - Patches that only support 3.3.1 can still be selected for 3.5.2. Deselect them, otherwise
+     patching fails. Morphe Manager 2.14.0 and newer has a button for this, **Deselect them**.
+   - If you patched with v1.10.0 of these patches, **Disable ads** is not selected
+     automatically.
 7. Install the patched APK.
 
 > The patched APK is signed with a different certificate than the Play Store

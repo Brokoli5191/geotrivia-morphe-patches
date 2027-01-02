@@ -40,7 +40,8 @@ val unlockProPatch = patch(
     name = "Unlock Geotrivia Pro (client-side)",
     description = "Unlocks the local Pro entitlement: removes ads and the Pro purchase prompt. " +
         "Archive access is server-side and is NOT bypassed; archived puzzles still need a " +
-        "real Pro subscription or the normal ad unlock. Only for Geotrivia 3.3.1.",
+        "real Pro subscription or the normal ad unlock, which only works together with " +
+        "\"Pro + rewarded ads\". Only for Geotrivia 3.3.1.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GEOTRIVIA_3_3_1)
