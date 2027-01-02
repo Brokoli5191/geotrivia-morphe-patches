@@ -145,34 +145,36 @@ internal class HermesBundle(private val bytes: ByteArray) {
     }
 
     /**
-     * Replaces [old] with [new], which has the same length, in all strings.
+     * Replaces all strings that are exactly [old] with [new], which has the same length. Longer
+     * strings such as SVG pictures keep the old text.
      *
-     * Hermes lets strings share their text: "#202020" can also hold the text of "2020" or the
-     * start of "20 km". Such strings are first pointed to another copy of their text. If there is
-     * no other copy, that place stays as it is.
+     * If the file has no copy of [new] yet, [old] is overwritten in place. Hermes lets strings
+     * share their text: "#202020" can also hold the text of "2020" or the start of "20 km". Such
+     * strings are first pointed to another copy of their text. If there is no other copy, this
+     * throws. Only longer strings around the place change with it.
      */
     fun replaceText(old: String, new: String) {
         val oldText = old.toByteArray(Charsets.US_ASCII)
         val newText = new.toByteArray(Charsets.US_ASCII)
         val changedIndices = oldText.indices.filter { oldText[it] != newText[it] }
 
-        // A string that is nothing but the old text can use the new text from anywhere.
         val copyOfNewText = findCopy(newText, emptySet(), 0)
         var replaced = false
         val changedIds = mutableSetOf<Int>()
         val places = sortedSetOf<Int>()
         forEachString { id, start, length ->
-            val found = (start..start + length - oldText.size).filter { isAt(it, oldText) }
-            if (found.isNotEmpty()) changedIds += id
-            if (length == oldText.size && found.isNotEmpty() && copyOfNewText != null) {
+            if ((start..start + length - oldText.size).none { isAt(it, oldText) }) return@forEachString
+            changedIds += id
+            if (length > oldText.size) return@forEachString
+            if (copyOfNewText != null) {
                 pointString(id, copyOfNewText)
                 replaced = true
             } else {
-                places += found
+                places += start
             }
         }
 
-        val keptPlaces = places.filter { place ->
+        places.forEach { place ->
             val copies = mutableMapOf<Int, Int?>()
             forEachString { id, start, length ->
                 val end = start + length
@@ -181,12 +183,11 @@ internal class HermesBundle(private val bytes: ByteArray) {
                     copies[id] = findCopy(bytes.copyOfRange(start, end), places, oldText.size)
                 }
             }
-            if (null in copies.values) return@filter true
+            if (null in copies.values) return@forEach
 
             copies.forEach { (id, copy) -> pointString(id, copy!!) }
             newText.copyInto(bytes, place)
             replaced = true
-            false
         }
         updateIdentifierHashes(changedIds)
 
@@ -194,9 +195,6 @@ internal class HermesBundle(private val bytes: ByteArray) {
             if (length == oldText.size && isAt(start, oldText)) replaced = false
         }
         if (!replaced) throw PatchException("$old was not found or cannot be replaced in this app version.")
-        if (keptPlaces.isNotEmpty()) {
-            logger.warning("Some texts still contain $old, because other strings use the same bytes.")
-        }
     }
 
     /** The edited file with a new hash. */
