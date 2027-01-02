@@ -1,8 +1,8 @@
 {
-    "created_at": "2026-12-01T18:34:45",
-    "description": "## Fix\n\n- **Material You icon:** the blue ocean is now transparent in the monochrome layer, so the launcher's actual Material You background shows through it. The green land and face remain the opaque themed foreground symbol.\n\nNothing is hardcoded to gray: the background color comes from the launcher's Material You theme.",
-    "download_url": "https://github.com/Brokoli5191/geotrivia-morphe-patches/releases/download/v1.9.8/patches-1.9.8.mpp",
-    "signature_download_url": "",
-    "version": "1.9.8",
-    "public_key": "WQw5dI47w2HxebyE7Y09yU4PTC1QnTisthC8ZMD9gBc="
+  "created_at": "2027-01-02T11:09:01",
+  "description": "## [1.10.0](https://github.com/Brokoli5191/geotrivia-morphe-patches/compare/v1.9.8...v1.10.0) (2027-01-02)\n\n### ✨ New Features\n\n* **Geotrivia - Disable ads:** add a patch that turns ads off without changing the Pro status ([38b8b10](https://github.com/Brokoli5191/geotrivia-morphe-patches/commit/38b8b10fe7a082f7a886e96c9c5e28633cdfe4fa))\n* **Geotrivia:** let \"Ad privacy\", \"Hide game action buttons\" and \"AMOLED dark background\" run on app versions other than 3.3.1 if \"Unlock Geotrivia Pro\" and \"Restore archive video button\" are turned off (not tested there yet) ([b59b2cd](https://github.com/Brokoli5191/geotrivia-morphe-patches/commit/b59b2cdbe4617f09bfb3bd2c0c62939e738679e0))\n\n### 🐛 Bug Fixes\n\n* **Geotrivia - Ad privacy:** return the consent information to the app instead of null when the consent form is skipped ([44d2f23](https://github.com/Brokoli5191/geotrivia-morphe-patches/commit/44d2f2392b7fa320bbf575702145008ee13e6ed8))",
+  "download_url": "https://github.com/Brokoli5191/geotrivia-morphe-patches/releases/download/v1.10.0/patches-1.10.0.mpp",
+  "signature_download_url": "",
+  "version": "1.10.0",
+  "public_key": "WQw5dI47w2HxebyE7Y09yU4PTC1QnTisthC8ZMD9gBc="
 }
