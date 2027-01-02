@@ -110,8 +110,8 @@ private val patchTable = listOf(
 val archiveVideoButtonPatch = patch(
     name = "Restore archive video button",
     description = "Makes the normal rewarded-video unlock action the primary archive button when " +
-        "server archive access is unavailable. Does not fake ad completion; a real video is still required. " +
-        "Only for Geotrivia 3.3.1.",
+        "server archive access is unavailable. Does not fake ad completion; a real video is still required, " +
+        "and it only loads together with \"Pro + rewarded ads\". Only for Geotrivia 3.3.1.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GEOTRIVIA_3_3_1)
