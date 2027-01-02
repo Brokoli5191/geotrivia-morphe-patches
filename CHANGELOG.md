@@ -1,3 +1,14 @@
+## [1.10.0](https://github.com/Brokoli5191/geotrivia-morphe-patches/compare/v1.9.8...v1.10.0) (2027-01-02)
+
+### ✨ New Features
+
+* **Geotrivia - Disable ads:** add a patch that turns ads off without changing the Pro status ([38b8b10](https://github.com/Brokoli5191/geotrivia-morphe-patches/commit/38b8b10fe7a082f7a886e96c9c5e28633cdfe4fa))
+* **Geotrivia:** let "Ad privacy", "Hide game action buttons" and "AMOLED dark background" run on app versions other than 3.3.1 if "Unlock Geotrivia Pro" and "Restore archive video button" are turned off (not tested there yet) ([b59b2cd](https://github.com/Brokoli5191/geotrivia-morphe-patches/commit/b59b2cdbe4617f09bfb3bd2c0c62939e738679e0))
+
+### 🐛 Bug Fixes
+
+* **Geotrivia - Ad privacy:** return the consent information to the app instead of null when the consent form is skipped ([44d2f23](https://github.com/Brokoli5191/geotrivia-morphe-patches/commit/44d2f2392b7fa320bbf575702145008ee13e6ed8))
+
 ## [1.9.4](https://github.com/Brokoli5191/geotrivia-morphe-patches/compare/v1.9.3...v1.9.4) (2026-12-01)
 
 ### 🐛 Bug Fixes
