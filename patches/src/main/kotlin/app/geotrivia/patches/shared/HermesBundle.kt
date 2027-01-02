@@ -100,8 +100,15 @@ internal class HermesBundle(private val bytes: ByteArray) {
     }
 
     /** Lets [functionName] return null right away. A component then renders nothing. */
-    fun returnNull(functionName: String) {
-        val function = findFunction(functionName)
+    fun returnNull(functionName: String) = returnNull(findFunction(functionName))
+
+    /** Like [returnNull], but returns false if this app version has no unique [functionName]. */
+    fun returnNullIfFound(functionName: String): Boolean {
+        returnNull(findFunctionOrNull(functionName) ?: return false)
+        return true
+    }
+
+    private fun returnNull(function: IntRange) {
         // Opcode 0 is Unreachable. Without it, the rest would start in the middle of an instruction,
         // which a JIT could trip over.
         bytes.fill(0, function.first, function.last + 1)
@@ -198,11 +205,14 @@ internal class HermesBundle(private val bytes: ByteArray) {
         return bytes
     }
 
+    private fun findFunction(name: String) = findFunctionOrNull(name)
+        ?: throw PatchException("Found no unique function $name in this app version.")
+
     /**
      * Finds the bytecode of the only function called [name]. No other function may use the same
      * bytecode, because Hermes stores identical functions only once.
      */
-    private fun findFunction(name: String): IntRange {
+    private fun findFunctionOrNull(name: String): IntRange? {
         val nameIds = findStrings(name)
         val matches = mutableListOf<IntRange>()
         forEachFunction { nameId, code -> if (nameId in nameIds) matches += code }
@@ -211,7 +221,6 @@ internal class HermesBundle(private val bytes: ByteArray) {
         var users = 0
         forEachFunction { _, code -> if (code.first == function?.first) users++ }
         return function?.takeIf { users == 1 }
-            ?: throw PatchException("Found no unique function $name in this app version.")
     }
 
     /** The string ID of the property that [code] loads into [register] last. */
