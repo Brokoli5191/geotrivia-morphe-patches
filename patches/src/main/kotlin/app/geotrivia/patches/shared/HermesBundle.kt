@@ -10,6 +10,7 @@ import java.util.logging.Logger
 
 private const val BUNDLE_PATH = "assets/index.android.bundle"
 private const val BUNDLE_SIZE_3_3_1 = 21_067_908
+private const val BUNDLE_SIZE_3_5_2 = 23_411_956
 private const val HERMES_MAGIC = 0x1F1903C103BC1FC6
 private const val FILE_HEADER_SIZE = 128
 private const val SHA1_SIZE = 20
@@ -48,7 +49,8 @@ private enum class HermesFormat(
  * The JavaScript of the app, compiled to Hermes bytecode.
  *
  * Geotrivia 3.3.1 is patched at offsets that were tested with that build. In any other build,
- * functions and strings are looked up by name, so an app update does not break every patch.
+ * functions and strings are looked up by name, so an app update does not break every patch. Only a
+ * few details that have no name of their own are patched at offsets of 3.5.2.
  * Bytes are only overwritten, so all other offsets in the file stay valid.
  */
 internal class HermesBundle(private val bytes: ByteArray) {
@@ -63,8 +65,9 @@ internal class HermesBundle(private val bytes: ByteArray) {
             ?: throw PatchException("Hermes bytecode version $version is not supported.")
     }
 
-    /** Whether this is the build the fixed offsets of the patches belong to. */
+    /** Whether this is one of the builds the fixed offsets of the patches belong to. */
     val isVersion331 = bytes.size == BUNDLE_SIZE_3_3_1
+    val isVersion352 = bytes.size == BUNDLE_SIZE_3_5_2
 
     // The file header is followed by the function headers, string kinds, identifier hashes,
     // the string table, its overflow table and the text of all strings.

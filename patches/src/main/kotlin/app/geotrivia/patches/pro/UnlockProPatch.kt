@@ -1,7 +1,7 @@
 package app.geotrivia.patches.pro
 
 import app.geotrivia.patches.pairip.disablePairIpPatch
-import app.geotrivia.patches.shared.Constants.COMPATIBILITY_GEOTRIVIA
+import app.geotrivia.patches.shared.Constants.COMPATIBILITY_GEOTRIVIA_3_3_1
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
@@ -40,10 +40,10 @@ val unlockProPatch = patch(
     name = "Unlock Geotrivia Pro (client-side)",
     description = "Unlocks the local Pro entitlement: removes ads and the Pro purchase prompt. " +
         "Archive access is server-side and is NOT bypassed; archived puzzles still need a " +
-        "real Pro subscription or the normal ad unlock.",
+        "real Pro subscription or the normal ad unlock. Only for Geotrivia 3.3.1.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_GEOTRIVIA)
+    compatibleWith(COMPATIBILITY_GEOTRIVIA_3_3_1)
 
     // A patched APK cannot start without the PairIP bypass, so select it too.
     dependsOn(disablePairIpPatch)

@@ -1,7 +1,7 @@
 package app.geotrivia.patches.archive
 
 import app.geotrivia.patches.pro.unlockProPatch
-import app.geotrivia.patches.shared.Constants.COMPATIBILITY_GEOTRIVIA
+import app.geotrivia.patches.shared.Constants.COMPATIBILITY_GEOTRIVIA_3_3_1
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
@@ -110,10 +110,11 @@ private val patchTable = listOf(
 val archiveVideoButtonPatch = patch(
     name = "Restore archive video button",
     description = "Makes the normal rewarded-video unlock action the primary archive button when " +
-        "server archive access is unavailable. Does not fake ad completion; a real video is still required.",
+        "server archive access is unavailable. Does not fake ad completion; a real video is still required. " +
+        "Only for Geotrivia 3.3.1.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_GEOTRIVIA)
+    compatibleWith(COMPATIBILITY_GEOTRIVIA_3_3_1)
 
     // Only meaningful together with the local Pro state.
     dependsOn(unlockProPatch)

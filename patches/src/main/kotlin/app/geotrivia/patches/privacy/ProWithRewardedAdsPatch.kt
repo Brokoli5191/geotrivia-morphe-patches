@@ -1,6 +1,6 @@
 package app.geotrivia.patches.privacy
 
-import app.geotrivia.patches.shared.Constants.COMPATIBILITY_GEOTRIVIA
+import app.geotrivia.patches.shared.Constants.COMPATIBILITY_GEOTRIVIA_3_3_1
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
@@ -27,10 +27,11 @@ private const val ADS_ENABLED_NOT_OFFSET = 0x0129A525
 val proWithRewardedAdsPatch = patch(
     name = "Pro + rewarded ads",
     description = "Keeps local Pro but enables ads so rewarded archive videos can load. " +
-        "Banners and interstitials may appear. Combine with the ad privacy patch for non-personalized ads.",
+        "Banners and interstitials may appear. Combine with the ad privacy patch for non-personalized ads. " +
+        "Only for Geotrivia 3.3.1.",
     default = false,
 ) {
-    compatibleWith(COMPATIBILITY_GEOTRIVIA)
+    compatibleWith(COMPATIBILITY_GEOTRIVIA_3_3_1)
 
     execute {
         val bundle = resourceFile(BUNDLE_PATH)
