@@ -74,17 +74,21 @@ private object AdRequestBuilderFingerprint : Fingerprint(
 )
 
 /**
- * Skips the UMP consent form and reports the equivalent of
- * "Manage options -> every consent and legitimate interest off".
+ * Skips the UMP consent form. The app is told that the form is done and that every consent and
+ * legitimate interest is off.
  *
- * Ads are not disabled. The ad request builder is additionally forced to
- * non-personalized mode so no personalized advertising is requested.
+ * Ads are not disabled. The ad request builder is forced to ask Google for non-personalized ads.
+ * No consent string is stored, so the other ad networks see no choice instead of a refusal. Without
+ * the string, Google may also show a consent message of its own:
+ * https://support.google.com/admob/answer/17198583
  */
 @Suppress("unused")
 val disableAdConsentPatch = patch(
     name = "Ad privacy: auto-decline consent",
-    description = "Skips the UMP consent form and reports all consent and legitimate-interest " +
-        "choices as off. Ads stay enabled and are requested as non-personalized.",
+    description = "Skips the UMP consent form. Ads stay enabled, but Google is only asked for non-personalized ads. " +
+        "Other ad networks are not told about a refusal, and Google may still show its own consent message " +
+        "instead of an ad. In Geotrivia 3.5.2 the settings row for ad choices disappears too, and " +
+        "\"Disable ads\" makes this patch unnecessary.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_GEOTRIVIA)
@@ -153,8 +157,8 @@ val disableAdConsentPatch = patch(
             """,
         )
 
-        // Force "npa" into every AdManagerAdRequest bundle. This is a second
-        // safeguard in case the JS layer does not propagate the all-off flags.
+        // Force "npa" into every AdManagerAdRequest bundle. Geotrivia 3.5.2 only looks at the
+        // choices above if getGdprApplies is true, so there this is what makes the ads non-personalized.
         AdRequestBuilderFingerprint.method.apply {
             val index = AdRequestBuilderFingerprint.instructionMatches.first().index
             val extras = getInstruction<FiveRegisterInstruction>(index).registerC
