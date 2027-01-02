@@ -34,6 +34,14 @@ val hideProPromotionsPatch = patch(
 
     execute {
         editHermesBundle {
+            // Morphe Manager 2.13.0 adds this patch to a selection that was saved for 3.3.1, and it
+            // stays selected for people who go back to 3.3.1. Nobody checked what it would change
+            // there, so leave the app alone instead of stopping the run.
+            if (isVersion331) {
+                logger.warning("\"Hide Pro promotions\" only works with Geotrivia 3.5.2, so it changed nothing.")
+                return@editHermesBundle
+            }
+
             val missing = PROMOTIONS.filterKeys { !returnNullIfFound(it) }
             if (missing.size == PROMOTIONS.size) {
                 throw PatchException("Found no promotion for Geotrivia Pro in this app version.")
