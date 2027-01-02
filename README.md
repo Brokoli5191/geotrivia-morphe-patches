@@ -14,6 +14,7 @@ contain or distribute the app itself.
 | **Restore archive video button** | Makes the normal rewarded-video unlock action the primary archive button when the server archive proof is unavailable. The extra undertext is removed. | Requires a real rewarded video. It does not fake an ad completion or bypass the server check. |
 | **Ad privacy: auto-decline consent** | Skips the UMP consent form and reports every consent and legitimate-interest choice as off. | Ads stay enabled and are requested as non-personalized. |
 | **Pro + rewarded ads** | Keeps local Pro but enables the ad stack so rewarded archive videos can load. | Gives up the ad-free part of Pro; banners/interstitials may appear. Combine with the ad privacy patch for non-personalized ads. |
+| **Disable ads** | Turns off the app's own ad switch: no ad banners, interstitials or rewarded videos. The Pro status is not changed. | Archive games can no longer be unlocked with a video. Cannot be combined with **Pro + rewarded ads**. Not tested on a real device yet. Disabled by default. |
 | **AMOLED dark background** | Changes the dark-mode canvas background to pure black. | Only affects dark mode; cards, text and accents keep their colors. Disabled by default. |
 | **Remove randomize button** | Removes the randomize button from the game action row; the archive button expands into the freed space. | Disabled by default. |
 | **Hide game action buttons** | Removes the complete randomize/archive action row below every home-screen game tile. | Disabled by default. The game cards remain playable. |
