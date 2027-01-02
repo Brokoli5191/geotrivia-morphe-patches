@@ -14,7 +14,7 @@ contain or distribute the app itself.
 | **Restore archive video button** | Makes the normal rewarded-video unlock action the primary archive button when the server archive proof is unavailable. The extra undertext is removed. | Requires a real rewarded video. It does not fake an ad completion or bypass the server check. |
 | **Ad privacy: auto-decline consent** | Skips the UMP consent form and reports every consent and legitimate-interest choice as off. | Ads stay enabled and are requested as non-personalized. |
 | **Pro + rewarded ads** | Keeps local Pro but enables the ad stack so rewarded archive videos can load. | Gives up the ad-free part of Pro; banners/interstitials may appear. Combine with the ad privacy patch for non-personalized ads. |
-| **Disable ads** | Turns off the app's own ad switch: no banners, interstitials or rewarded videos. The Pro status is not changed. | Archive games can no longer be unlocked with a video. Cannot be combined with **Pro + rewarded ads**. Disabled by default. |
+| **Disable ads** | Turns off the app's own ad switch: no ad banners, interstitials or rewarded videos. The Pro status is not changed. | Archive games can no longer be unlocked with a video. Cannot be combined with **Pro + rewarded ads**. Not tested on a real device yet. Disabled by default. |
 | **AMOLED dark background** | Changes the dark-mode canvas background to pure black. | Only affects dark mode; cards, text and accents keep their colors. Disabled by default. |
 | **Remove randomize button** | Removes the randomize button from the game action row; the archive button expands into the freed space. | Disabled by default. |
 | **Hide game action buttons** | Removes the complete randomize/archive action row below every home-screen game tile. | Disabled by default. The game cards remain playable. |
@@ -37,7 +37,8 @@ No ad completion, receipt or server response is forged.
    or import a locally built `.mpp` file.
 3. Select the original Geotrivia APK (or a split bundle such as `.apks`, `.apkm`
    or `.xapk`; Morphe Manager merges split bundles).
-4. Apply **Disable PairIP license check** and **Unlock Geotrivia Pro**.
+4. Apply **Disable PairIP license check** and **Unlock Geotrivia Pro**. Patches that are
+   disabled by default can only be selected in Expert mode (Settings > Patching).
 5. Install the patched APK.
 
 > The patched APK is signed with a different certificate than the Play Store
@@ -99,10 +100,10 @@ hand.
 - **Disable ads**, **Ad privacy: auto-decline consent**, **Hide game action buttons**
   and **AMOLED dark background** look up what they change by name in any other app
   version, so they may keep working after an update. If something is not found, they
-  stop with an error or log a warning. The other patches that edit the Hermes bundle
-  only accept 3.3.1 and stop the whole run. **Unlock Geotrivia Pro** and
-  **Restore archive video button** are among them and on by default, so turn them off
-  for any other version.
+  stop with an error or log a warning.
+- **Unlock Geotrivia Pro**, **Restore archive video button**, **Remove randomize button**
+  and **Pro + rewarded ads** only accept 3.3.1 and stop the whole run on any other
+  version. The first two are on by default, so turn them off there.
 
 ## License
 

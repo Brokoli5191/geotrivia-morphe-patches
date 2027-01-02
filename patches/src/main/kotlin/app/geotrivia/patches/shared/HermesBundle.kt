@@ -115,24 +115,23 @@ internal class HermesBundle(private val bytes: ByteArray) {
      * The Not only runs while rA is true, so `Not rX, rA` is always false.
      *
      * It is not always visible where rB comes from, for example if a closure uses `b` too. In that
-     * case the function may only have one such expression.
-     *
-     * @return Whether it is certain that `b` is [negated].
+     * case the function may only have one such expression. In rare cases rB was reused for another
+     * value and the wrong expression is changed, so test the result in every new app version.
      */
-    fun makeAndNotFalse(functionName: String, negated: String): Boolean {
+    fun makeAndNotFalse(functionName: String, negated: String) {
         val function = findFunction(functionName)
         val negatedIds = findStrings(negated)
         val jumps = (function.first..function.last - 5).filter {
             bytes[it] == format.jmpFalse && bytes[it + 1] == 6.toByte() && bytes[it + 3] == format.not
         }
-        val certain = jumps.filter { lastLoadedProperty(function.first until it, bytes[it + 5]) in negatedIds }
-        val matches = certain.ifEmpty { listOfNotNull(jumps.singleOrNull()) }
+        val matches = jumps
+            .filter { lastLoadedProperty(function.first until it, bytes[it + 5]) in negatedIds }
+            .ifEmpty { listOfNotNull(jumps.singleOrNull()) }
         if (matches.isEmpty()) {
             throw PatchException("Found no unique `a && !$negated` in $functionName in this app version.")
         }
 
         matches.forEach { bytes[it + 5] = bytes[it + 2] }
-        return certain.isNotEmpty()
     }
 
     /**

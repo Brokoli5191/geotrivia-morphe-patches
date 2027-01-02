@@ -28,7 +28,7 @@ private object InitializeAdsFingerprint : Fingerprint(
 @Suppress("unused")
 val disableAdsPatch = patch(
     name = "Disable ads",
-    description = "Turns off banners, interstitials and rewarded videos without changing the Pro status. " +
+    description = "Turns off ad banners, interstitials and rewarded videos without changing the Pro status. " +
         "Archive games can then no longer be unlocked with a video. " +
         "Cannot be combined with \"Pro + rewarded ads\".",
     default = false,
@@ -49,9 +49,8 @@ val disableAdsPatch = patch(
                 return@editHermesBundle
             }
 
-            if (!makeAndNotFalse("GoogleMobileAdsProvider", "hasPro")) {
-                logger.warning("It is not certain that the right ad switch was found. Check whether ads still appear.")
-            }
+            makeAndNotFalse("GoogleMobileAdsProvider", "hasPro")
+            logger.warning("Disable ads was not tested with this app version. Check whether ads still appear.")
 
             // Another build may start the ad SDK without asking the switch.
             InitializeAdsFingerprint.method.addInstructions(
