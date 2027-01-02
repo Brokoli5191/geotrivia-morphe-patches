@@ -37,7 +37,8 @@ No ad completion, receipt or server response is forged.
    or import a locally built `.mpp` file.
 3. Select the original Geotrivia APK (or a split bundle such as `.apks`, `.apkm`
    or `.xapk`; Morphe Manager merges split bundles).
-4. Apply **Disable PairIP license check** and **Unlock Geotrivia Pro**.
+4. Apply **Disable PairIP license check** and **Unlock Geotrivia Pro**. Patches that are
+   disabled by default can only be selected in Expert mode (Settings > Patching).
 5. Install the patched APK.
 
 > The patched APK is signed with a different certificate than the Play Store
@@ -96,6 +97,13 @@ hand.
 - Pro patch point: `com.revenuecat.purchases.hybridcommon.mappers.EntitlementInfosMapperKt.map`.
 - The Pro patch uses extension code in `extensions/extension`.
 - Add new app versions to `COMPATIBILITY_GEOTRIVIA` only after testing them.
+- **Disable ads**, **Ad privacy: auto-decline consent**, **Hide game action buttons**
+  and **AMOLED dark background** look up what they change by name in any other app
+  version, so they may keep working after an update. If something is not found, they
+  stop with an error or log a warning.
+- **Unlock Geotrivia Pro**, **Restore archive video button**, **Remove randomize button**
+  and **Pro + rewarded ads** only accept 3.3.1 and stop the whole run on any other
+  version. The first two are on by default, so turn them off there.
 
 ## License
 
