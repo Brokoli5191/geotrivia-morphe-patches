@@ -13,9 +13,9 @@ contain or distribute the app itself.
 | **Unlock Geotrivia Pro (client-side)** | 3.3.1 | Forces the local Pro state, including guest sessions, so ads and the Pro banner/purchase prompt are gone. Also removes the **Geotrivia Pro** and **Restore purchases** rows from Settings. | The archive is **server-side**. This patch does **not** fake ad rewards, purchases or server proofs. Archived puzzles can still return HTTP 403 unless the account has a real server-side Pro entitlement. |
 | **Restore archive video button** | 3.3.1 | Makes the normal rewarded-video unlock action the primary archive button when the server archive proof is unavailable. The extra undertext is removed. | Requires a real rewarded video, which only loads together with **Pro + rewarded ads**. It does not fake an ad completion or bypass the server check. |
 | **Ad privacy: auto-decline consent** | 3.5.2, 3.3.1 | Skips the UMP consent form. Google is only asked for non-personalized ads. In 3.5.2 the settings row for ad choices disappears too. | Ads stay enabled. Other ad networks are not told about a refusal, and Google may still show its own consent message instead of an ad. In 3.5.2 the patch is not needed together with **Disable ads**. Disabled by default. |
-| **Pro + rewarded ads** | 3.3.1 | Keeps local Pro but enables the ad stack so rewarded archive videos can load. | Gives up the ad-free part of Pro; banners/interstitials may appear. Combine with the ad privacy patch for non-personalized ads. Disabled by default. |
-| **Disable ads** | 3.5.2, 3.3.1 | Turns off the app's own ad switch: no ad banners, interstitials or rewarded videos. In 3.5.2 the consent form and the settings row for ad choices do not appear either. The Pro status is not changed. | Archive games can no longer be unlocked with a video. Cannot be combined with **Pro + rewarded ads**. Not tested on a phone yet. Disabled by default. |
-| **Hide Pro promotions** | 3.5.2 | Removes the Geotrivia Pro banner from the home screen and the Pro card from the settings. The purchase page no longer opens by itself. | Does not unlock Pro. The archive still offers Pro, but **Hide game action buttons** removes the way there. Without **Disable ads**, an ordinary ad is shown after a game where the purchase page would have opened. Disabled by default. |
+| **Pro + rewarded ads** | 3.3.1 | Keeps local Pro but enables the ad stack so rewarded archive videos can load. | Gives up the ad-free part of Pro; banners/interstitials may appear. Overrides **Disable ads**. Combine with the ad privacy patch for non-personalized ads. Disabled by default. |
+| **Disable ads** | 3.5.2, 3.3.1 | Turns off the app's own ad switch: no ad banners, interstitials or rewarded videos. In 3.5.2 the consent form and the settings row for ad choices do not appear either. The Pro status is not changed. | Archive games can no longer be unlocked with a video. On 3.3.1, **Pro + rewarded ads** turns the ads back on. Not tested on a phone yet. |
+| **Hide Pro promotions** | 3.5.2 | Removes the Geotrivia Pro banner from the home screen and the Pro card from the settings. The purchase page no longer opens by itself. | Does not unlock Pro. The archive still offers Pro, but **Hide game action buttons** removes the way there. Without **Disable ads**, an ordinary ad is shown after a game where the purchase page would have opened. |
 | **AMOLED dark background** | 3.5.2, 3.3.1 | Changes the dark-mode canvas background to pure black. In 3.5.2 the bottom bar on phones and, on Android 12 and newer, the splash screen become black too. | Only affects dark mode; cards, text and accents keep their colors. A few shades that the app mixes from the background get darker too. Flags with a black edge, such as the German one, can blend into the background. Disabled by default. |
 | **Remove randomize button** | 3.3.1 | Removes the randomize button from the game action row; the archive button expands into the freed space. | Disabled by default. |
 | **Hide game action buttons** | 3.5.2, 3.3.1 | Removes the complete randomize/archive action row below every home-screen game tile. In 3.5.2 it also removes the archive button from the result screen of the daily games. | Disabled by default. The game cards remain playable. In 3.5.2 there is then practically no way left to open the archive, even with a Pro subscription. The only archive button left is on the page of a locked past puzzle. |
@@ -33,8 +33,8 @@ cannot change that response. The patch description in Morphe Manager says so as
 well, so users are not misled.
 
 No ad completion, receipt or server response is forged. The normal purchase flow is left
-intact. The normal per-puzzle ad unlock only works while ads are on. It is gone with
-**Disable ads**, and with **Unlock Geotrivia Pro** it needs **Pro + rewarded ads**.
+intact. The normal per-puzzle ad unlock only works while ads are on. **Disable ads** and
+**Unlock Geotrivia Pro** turn them off. On 3.3.1, **Pro + rewarded ads** turns them back on.
 
 ## Usage
 
@@ -45,10 +45,10 @@ intact. The normal per-puzzle ad unlock only works while ads are on. It is gone 
 3. Decide which version you need. Morphe Manager suggests 3.5.2, the newest one. Patches that
    only support 3.3.1 need the APK of 3.3.1. If you want **Unlock Geotrivia Pro**, stay on
    3.3.1, even if Morphe Manager offers an app update.
-4. Patches that are disabled by default can only be selected in Expert mode (Settings >
-   Patching). For 3.5.2 that is every patch except **Disable PairIP license check**. Turn
-   Expert mode on first if you want one of them. Without it, patching starts as soon as you
-   have selected the APK.
+4. Without Expert mode, Morphe Manager applies the default patches and starts as soon as you
+   have selected the APK. For 3.5.2 these are **Disable PairIP license check**,
+   **Disable ads** and **Hide Pro promotions**. If you want any other patch, turn on Expert
+   mode first (Settings > Patching).
 5. Select the original Geotrivia APK (or a split bundle such as `.apks`, `.apkm`
    or `.xapk`; Morphe Manager merges split bundles). The `base.apk` of a split bundle is not
    enough on its own, because the native libraries are in the other parts.
