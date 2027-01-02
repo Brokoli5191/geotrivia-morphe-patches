@@ -28,7 +28,7 @@ val hideProPromotionsPatch = patch(
         "The purchase page no longer opens by itself. Without \"Disable ads\", an ordinary ad is shown after a " +
         "game where it would have opened. The archive still offers Pro. This does not unlock Pro. " +
         "Only for Geotrivia 3.5.2.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_GEOTRIVIA_3_5_2)
 
