@@ -111,23 +111,29 @@ val disableAdConsentPatch = patch(
             """,
         )
 
-        LoadFormFingerprint.method.addInstructions(
+        // The app expects the consent information as the result of these calls.
+        // getConsentInfo resolves the promise with what is returned above.
+        RequestInfoFingerprint.method.addInstructions(
             0,
             """
-                const/4 v0, 0x0
-                invoke-interface {p1, v0}, Lcom/facebook/react/bridge/Promise;->resolve(Ljava/lang/Object;)V
+                invoke-virtual {p0, p2}, $CONSENT_MODULE->getConsentInfo(Lcom/facebook/react/bridge/Promise;)V
                 return-void
             """,
         )
 
-        RequestInfoFingerprint.method.addInstructions(
-            0,
-            """
-                const/4 v0, 0x0
-                invoke-interface {p2, v0}, Lcom/facebook/react/bridge/Promise;->resolve(Ljava/lang/Object;)V
-                return-void
-            """,
-        )
+        listOf(
+            LoadFormFingerprint,
+            ShowFormFingerprint,
+            ShowPrivacyOptionsFormFingerprint,
+        ).forEach { fingerprint ->
+            fingerprint.method.addInstructions(
+                0,
+                """
+                    invoke-virtual {p0, p1}, $CONSENT_MODULE->getConsentInfo(Lcom/facebook/react/bridge/Promise;)V
+                    return-void
+                """,
+            )
+        }
 
         PurposeConsentsFingerprint.method.addInstructions(
             0,
@@ -142,24 +148,6 @@ val disableAdConsentPatch = patch(
             0,
             """
                 const-string v0, "0000000000"
-                invoke-interface {p1, v0}, Lcom/facebook/react/bridge/Promise;->resolve(Ljava/lang/Object;)V
-                return-void
-            """,
-        )
-
-        ShowFormFingerprint.method.addInstructions(
-            0,
-            """
-                const/4 v0, 0x0
-                invoke-interface {p1, v0}, Lcom/facebook/react/bridge/Promise;->resolve(Ljava/lang/Object;)V
-                return-void
-            """,
-        )
-
-        ShowPrivacyOptionsFormFingerprint.method.addInstructions(
-            0,
-            """
-                const/4 v0, 0x0
                 invoke-interface {p1, v0}, Lcom/facebook/react/bridge/Promise;->resolve(Ljava/lang/Object;)V
                 return-void
             """,
