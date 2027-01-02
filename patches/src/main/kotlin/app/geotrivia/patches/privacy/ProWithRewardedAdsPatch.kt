@@ -27,7 +27,8 @@ private const val ADS_ENABLED_NOT_OFFSET = 0x0129A525
 val proWithRewardedAdsPatch = patch(
     name = "Pro + rewarded ads",
     description = "Keeps local Pro but enables ads so rewarded archive videos can load. " +
-        "Banners and interstitials may appear. Combine with the ad privacy patch for non-personalized ads. " +
+        "Banners and interstitials may appear. Overrides \"Disable ads\". " +
+        "Combine with the ad privacy patch for non-personalized ads. " +
         "Only for Geotrivia 3.3.1.",
     default = false,
 ) {
@@ -54,8 +55,11 @@ val proWithRewardedAdsPatch = patch(
         // Not r10, r5 -> Mov r10, r8
         val oldValue = byteArrayOf(0x0B, 0x0A, 0x05)
         val newValue = byteArrayOf(0x08, 0x0A, 0x08)
+        // "Disable ads" is on by default and runs first, because the patcher sorts patches by name.
+        // It leaves Not r10, r8 here.
+        val adsDisabledValue = byteArrayOf(0x0B, 0x0A, 0x08)
         val current = bytes.copyOfRange(ADS_ENABLED_NOT_OFFSET, ADS_ENABLED_NOT_OFFSET + oldValue.size)
-        if (!current.contentEquals(oldValue)) {
+        if (!current.contentEquals(oldValue) && !current.contentEquals(adsDisabledValue)) {
             throw PatchException(
                 "Unexpected GoogleMobileAdsProvider bytes: " + current.toHex() +
                     " (expected " + oldValue.toHex() + ").",

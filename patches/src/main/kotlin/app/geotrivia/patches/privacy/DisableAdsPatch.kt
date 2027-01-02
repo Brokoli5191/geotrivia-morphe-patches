@@ -31,8 +31,8 @@ val disableAdsPatch = patch(
     description = "Turns off ad banners, interstitials and rewarded videos without changing the Pro status. " +
         "Archive games can then no longer be unlocked with a video. " +
         "In Geotrivia 3.5.2 the consent form does not appear either. " +
-        "Cannot be combined with \"Pro + rewarded ads\".",
-    default = false,
+        "On Geotrivia 3.3.1, \"Pro + rewarded ads\" turns the ads back on.",
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_GEOTRIVIA)
 
