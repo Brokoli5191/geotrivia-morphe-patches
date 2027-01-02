@@ -1,6 +1,6 @@
 package app.geotrivia.patches.theme
 
-import app.geotrivia.patches.shared.Constants.COMPATIBILITY_GEOTRIVIA
+import app.geotrivia.patches.shared.Constants.COMPATIBILITY_GEOTRIVIA_3_3_1
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
@@ -26,10 +26,10 @@ private const val ARRAY_BUFFER_OFFSET = 0x00DD46CD
 val removeRandomizeButtonPatch = patch(
     name = "Remove randomize button",
     description = "Removes the randomize button from game action rows. " +
-        "The archive button expands into the freed space.",
+        "The archive button expands into the freed space. Only for Geotrivia 3.3.1.",
     default = false,
 ) {
-    compatibleWith(COMPATIBILITY_GEOTRIVIA)
+    compatibleWith(COMPATIBILITY_GEOTRIVIA_3_3_1)
 
     execute {
         val bundle = resourceFile(BUNDLE_PATH)

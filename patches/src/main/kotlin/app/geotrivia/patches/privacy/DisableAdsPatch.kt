@@ -30,6 +30,7 @@ val disableAdsPatch = patch(
     name = "Disable ads",
     description = "Turns off ad banners, interstitials and rewarded videos without changing the Pro status. " +
         "Archive games can then no longer be unlocked with a video. " +
+        "In Geotrivia 3.5.2 the consent form does not appear either. " +
         "Cannot be combined with \"Pro + rewarded ads\".",
     default = false,
 ) {
@@ -50,7 +51,9 @@ val disableAdsPatch = patch(
             }
 
             makeAndNotFalse("GoogleMobileAdsProvider", "hasPro")
-            logger.warning("Disable ads was not tested with this app version. Check whether ads still appear.")
+            if (!isVersion352) {
+                logger.warning("Disable ads was not tested with this app version. Check whether ads still appear.")
+            }
 
             // Another build may start the ad SDK without asking the switch.
             InitializeAdsFingerprint.method.addInstructions(
