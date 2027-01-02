@@ -1,10 +1,10 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "patches": [
     {
       "name": "AMOLED dark background",
-      "description": "Changes the dark-mode canvas background to pure black. Only the background is changed; cards, text and accents keep their colors.",
+      "description": "Changes the dark-mode canvas background to pure black. In Geotrivia 3.5.2 the bottom bar on phones and, on Android 12 and newer, the splash screen become black too. Cards, text and accents keep their colors.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17,6 +17,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "3.5.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "Not tested on a phone yet"
+            },
             {
               "version": "3.3.1",
               "versionCodes": null,
@@ -31,7 +38,7 @@
     },
     {
       "name": "Ad privacy: auto-decline consent",
-      "description": "Skips the UMP consent form and reports all consent and legitimate-interest choices as off. Ads stay enabled and are requested as non-personalized.",
+      "description": "Skips the UMP consent form. Ads stay enabled, but Google is only asked for non-personalized ads. Other ad networks are not told about a refusal, and Google may still show its own consent message instead of an ad. In Geotrivia 3.5.2 the settings row for ad choices disappears too, and \"Disable ads\" makes this patch unnecessary.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -44,6 +51,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "3.5.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "Not tested on a phone yet"
+            },
             {
               "version": "3.3.1",
               "versionCodes": null,
@@ -72,32 +86,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "3.3.1",
+              "version": "3.5.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Disable ads",
-      "description": "Turns off ad banners, interstitials and rewarded videos without changing the Pro status. Archive games can then no longer be unlocked with a video. Cannot be combined with \"Pro + rewarded ads\".",
-      "default": false,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "com.geotrivia",
-          "name": "Geotrivia",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#1B5E20",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
+              "description": "Not tested on a phone yet"
+            },
             {
               "version": "3.3.1",
               "versionCodes": null,
@@ -111,8 +105,69 @@
       "options": []
     },
     {
+      "name": "Disable ads",
+      "description": "Turns off ad banners, interstitials and rewarded videos without changing the Pro status. Archive games can then no longer be unlocked with a video. In Geotrivia 3.5.2 the consent form does not appear either. On Geotrivia 3.3.1, \"Pro + rewarded ads\" turns the ads back on.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.geotrivia",
+          "name": "Geotrivia",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1B5E20",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.5.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "Not tested on a phone yet"
+            },
+            {
+              "version": "3.3.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Pro promotions",
+      "description": "Removes the Geotrivia Pro banner from the home screen and the Pro card from the settings. The purchase page no longer opens by itself. Without \"Disable ads\", an ordinary ad is shown after a game where it would have opened. The archive still offers Pro. This does not unlock Pro. Only for Geotrivia 3.5.2.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.geotrivia",
+          "name": "Geotrivia",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1B5E20",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.5.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "Not tested on a phone yet"
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide game action buttons",
-      "description": "Removes the randomize and archive buttons below each game tile on the home screen. The game cards remain playable. Disabled by default.",
+      "description": "Removes the randomize and archive buttons below each game tile on the home screen. The game cards remain playable. In Geotrivia 3.5.2 the archive button on the result screen of a daily game is removed too, so there is practically no way left to open the archive, even with a Pro subscription. Disabled by default.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -125,6 +180,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "3.5.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "Not tested on a phone yet"
+            },
             {
               "version": "3.3.1",
               "versionCodes": null,
@@ -153,6 +215,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "3.5.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "Not tested on a phone yet"
+            },
+            {
               "version": "3.3.1",
               "versionCodes": null,
               "isExperimental": false,
@@ -166,7 +235,7 @@
     },
     {
       "name": "Pro + rewarded ads",
-      "description": "Keeps local Pro but enables ads so rewarded archive videos can load. Banners and interstitials may appear. Combine with the ad privacy patch for non-personalized ads.",
+      "description": "Keeps local Pro but enables ads so rewarded archive videos can load. Banners and interstitials may appear. Overrides \"Disable ads\". Combine with the ad privacy patch for non-personalized ads. Only for Geotrivia 3.3.1.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -193,7 +262,7 @@
     },
     {
       "name": "Remove randomize button",
-      "description": "Removes the randomize button from game action rows. The archive button expands into the freed space.",
+      "description": "Removes the randomize button from game action rows. The archive button expands into the freed space. Only for Geotrivia 3.3.1.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -220,7 +289,7 @@
     },
     {
       "name": "Restore archive video button",
-      "description": "Makes the normal rewarded-video unlock action the primary archive button when server archive access is unavailable. Does not fake ad completion; a real video is still required.",
+      "description": "Makes the normal rewarded-video unlock action the primary archive button when server archive access is unavailable. Does not fake ad completion; a real video is still required, and it only loads together with \"Pro + rewarded ads\". Only for Geotrivia 3.3.1.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -247,7 +316,7 @@
     },
     {
       "name": "Unlock Geotrivia Pro (client-side)",
-      "description": "Unlocks the local Pro entitlement: removes ads and the Pro purchase prompt. Archive access is server-side and is NOT bypassed; archived puzzles still need a real Pro subscription or the normal ad unlock.",
+      "description": "Unlocks the local Pro entitlement: removes ads and the Pro purchase prompt. Archive access is server-side and is NOT bypassed; archived puzzles still need a real Pro subscription or the normal ad unlock, which only works together with \"Pro + rewarded ads\". Only for Geotrivia 3.3.1.",
       "default": true,
       "category": null,
       "compatiblePackages": [

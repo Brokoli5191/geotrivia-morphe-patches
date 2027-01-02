@@ -1,3 +1,21 @@
+## [1.11.0](https://github.com/Brokoli5191/geotrivia-morphe-patches/compare/v1.10.0...v1.11.0) (2027-01-02)
+
+### ✨ New Features
+
+* **Geotrivia - AMOLED dark background:** in 3.5.2, also make the bottom bar on phones and the splash screen on Android 12 and newer black ([154ec2b](https://github.com/Brokoli5191/geotrivia-morphe-patches/commit/154ec2b351698172a6fe279fb346ff95f9accaaf))
+* **Geotrivia - Disable ads:** turn this patch on by default. Archive games can then no longer be unlocked with a video. In 3.5.2 the consent form is gone too. To keep the videos there, deselect the patch in Expert mode. On 3.3.1, "Pro + rewarded ads" can now be combined with it and turns the ads back on ([bd7cf9f](https://github.com/Brokoli5191/geotrivia-morphe-patches/commit/bd7cf9f16cffd9be36d7cae1192cf0ebe9ccf817))
+* **Geotrivia - Hide game action buttons:** also remove the archive button on the result screen of daily games in 3.5.2. There is then practically no way left to open the archive, even with a Pro subscription ([56e2823](https://github.com/Brokoli5191/geotrivia-morphe-patches/commit/56e2823ec4bb1de54e25b8790e467d064bf25a1d))
+* **Geotrivia - Hide Pro promotions:** add a patch for 3.5.2 that hides the Pro banner on the home screen, the Pro card in the settings and the purchase page that opens by itself. It is on by default and does not unlock Pro ([09d0a56](https://github.com/Brokoli5191/geotrivia-morphe-patches/commit/09d0a56944e9557353f9633cabc8802466b24146))
+
+### 🐛 Bug Fixes
+
+* **Geotrivia - Ad privacy:** correct the description. Google is only asked for non-personalized ads, other ad networks are not told about a refusal ([1cac328](https://github.com/Brokoli5191/geotrivia-morphe-patches/commit/1cac3288b0fc5bf165c5a327e00195722cdc8e20))
+* **Geotrivia - AMOLED dark background:** no longer change a color in the flag of Mexico in 3.5.2 ([dffcf28](https://github.com/Brokoli5191/geotrivia-morphe-patches/commit/dffcf285bf23c2777814b11ffa78d4a2e67bdb64))
+
+### 🚀 Updated App Support
+
+* **Geotrivia:** support version 3.5.2 (not tested on a phone yet). "Unlock Geotrivia Pro", "Restore archive video button", "Pro + rewarded ads" and "Remove randomize button" only work on 3.3.1, so keep 3.3.1 if you want them ([e47b59d](https://github.com/Brokoli5191/geotrivia-morphe-patches/commit/e47b59d2e36dab1448d1518c78490d9dea64efae))
+
 ## [1.10.0](https://github.com/Brokoli5191/geotrivia-morphe-patches/compare/v1.9.8...v1.10.0) (2027-01-02)
 
 ### ✨ New Features
