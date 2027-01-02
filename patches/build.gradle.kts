@@ -17,9 +17,9 @@ patches {
         name = "Geotrivia Morphe Patches"
         description = "Morphe patches for Geotrivia"
         source = "https://github.com/Brokoli5191/geotrivia-morphe-patches"
-        author = "Geotrivia"
+        author = "Brokoli5191"
         contact = "na"
-        website = "https://geotrivia.com"
+        website = "https://github.com/Brokoli5191/geotrivia-morphe-patches"
         license = "GPLv3"
     }
 }
